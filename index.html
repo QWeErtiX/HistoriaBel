@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Живая история: Беларусь — интерактивный экскурсовод</title>
+<style>
+/* ============================================================
+   Живая история: Беларусь — авторская дизайн-система
+   ============================================================ */
+:root {
+  --bg: #0a0f1d;
+  --bg-2: #0f1730;
+  --bg-3: #131e3a;
+  --panel: rgba(255, 255, 255, 0.045);
+  --panel-2: rgba(255, 255, 255, 0.075);
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #e9eef8;
+  --muted: #9aa6bd;
+  --gold: #d9a441;
+  --gold-soft: rgba(217, 164, 65, 0.14);
+  --blue: #7fb3d5;
+  --green: #8fbc8f;
+  --danger: #e07a5f;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+[data-theme="light"] {
+  --bg: #f7f5ee;
+  --bg-2: #ffffff;
+  --bg-3: #efebe1;
+  --panel: rgba(20, 28, 48, 0.03);
+  --panel-2: rgba(20, 28, 48, 0.055);
+  --border: rgba(20, 28, 48, 0.10);
+  --border-strong: rgba(20, 28, 48, 0.2);
+  --text: #1d2438;
+  --muted: #66708a;
+  --gold: #a97618;
+  --gold-soft: rgba(169, 118, 24, 0.12);
+  --shadow: 0 24px 55px rgba(40, 40, 30, 0.12);
+}
+[data-theme="sepia"] {
+  --bg: #f4ead4;
+  --bg-2: #fffaf0;
+  --bg-3: #e9dcc0;
+  --panel: rgba(105, 74, 34, 0.05);
+  --panel-2: rgba(105, 74, 34, 0.09);
+  --border: rgba(105, 74, 34, 0.18);
+  --border-strong: rgba(105, 74, 34, 0.32);
+  --text: #3b2d1b;
+  --muted: #7c6a51;
+  --gold: #9b6b1f;
+  --gold-soft: rgba(155, 107, 31, 0.13);
+  --blue: #4c6f86;
+  --green: #5d7d5d;
+  --shadow: 0 24px 55px rgba(80, 55, 20, 0.16);
+}
+[data-theme="midnight"] {
+  --bg: #050915;
+  --bg-2: #0a1028;
+  --bg-3: #0f183a;
+  --panel: rgba(160, 190, 255, 0.04);
+  --panel-2: rgba(160, 190, 255, 0.08);
+  --border: rgba(170, 200, 255, 0.14);
+  --border-strong: rgba(170, 200, 255, 0.3);
+  --text: #e2eaff;
+  --muted: #92a0c8;
+  --gold: #f0c46a;
+  --gold-soft: rgba(240, 196, 106, 0.14);
+  --blue: #8ab4ff;
+  --green: #7fd6c2;
+  --shadow: 0 26px 65px rgba(0, 0, 0, 0.55);
+}
+[data-theme="emerald"] {
+  --bg: #091310;
+  --bg-2: #0f1e18;
+  --bg-3: #162b22;
+  --panel: rgba(190, 230, 200, 0.04);
+  --panel-2: rgba(190, 230, 200, 0.08);
+  --border: rgba(190, 230, 200, 0.14);
+  --border-strong: rgba(190, 230, 200, 0.3);
+  --text: #e1f0e5;
+  --muted: #98b3a4;
+  --gold: #e2c275;
+  --gold-soft: rgba(226, 194, 117, 0.13);
+  --blue: #8fc4b5;
+  --green: #86d3a6;
+  --shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+}
+[data-theme="slate"] {
+  --bg: #0f1522;
+  --bg-2: #161d2c;
+  --bg-3: #1d2638;
+  --panel: rgba(140, 150, 170, 0.05);
+  --panel-2: rgba(140, 150, 170, 0.09);
+  --border: rgba(140, 150, 170, 0.18);
+  --border-strong: rgba(140, 150, 170, 0.34);
+  --text: #d9dee8;
+  --muted: #8c97ab;
+  --gold: #b8a45e;
+  --gold-soft: rgba(184, 164, 94, 0.13);
+  --blue: #8fa8c8;
+  --green: #7fa3a3;
+  --shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+}
+[data-theme="amber"] {
+  --bg: #1b0f03;
+  --bg-2: #261606;
+  --bg-3: #331e08;
+  --panel: rgba(217, 164, 65, 0.05);
+  --panel-2: rgba(217, 164, 65, 0.09);
+  --border: rgba(217, 164, 65, 0.22);
+  --border-strong: rgba(217, 164, 65, 0.4);
+  --text: #f3e8d4;
+  --muted: #c9a56b;
+  --gold: #e8b95f;
+  --gold-soft: rgba(232, 185, 95, 0.15);
+  --blue: #7f9fbf;
+  --green: #9db47a;
+  --shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+}
+[data-theme="ink"] {
+  --bg: #070a0c;
+  --bg-2: #0c1014;
+  --bg-3: #10161c;
+  --panel: rgba(255, 255, 255, 0.03);
+  --panel-2: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #e8eaee;
+  --muted: #8a9199;
+  --gold: #c9a227;
+  --gold-soft: rgba(201, 162, 39, 0.12);
+  --blue: #7f9fb3;
+  --green: #6f8f7f;
+  --shadow: 0 24px 55px rgba(0, 0, 0, 0.7);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, h5 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; margin: 0; }
+h1 { font-size: 2.5rem; line-height: 1.2; }
+h2 { font-size: 2rem; line-height: 1.25; }
+h3 { font-size: 1.75rem; line-height: 1.3; }
+h4 { font-size: 1.4rem; line-height: 1.35; }
+h5 { font-size: 1.2rem; line-height: 1.4; }
+p { margin: 0; }
+button { cursor: pointer; font: inherit; }
+a { color: var(--gold); }
+
+.app-shell { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: 260px;
+  flex: 0 0 260px;
+  padding: 22px 16px 16px;
+  border-right: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(10, 18, 36, 0.85), rgba(10, 15, 29, 0.92));
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+[data-theme="light"] .sidebar { background: rgba(255, 255, 255, 0.72); }
+[data-theme="sepia"] .sidebar { background: rgba(244, 234, 212, 0.78); }
+
+.brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px 20px; }
+.brand-mark {
+  width: 44px; height: 44px; border-radius: 14px;
+  display: grid; place-items: center; font-size: 22px;
+  background: linear-gradient(145deg, rgba(217,164,65,.28), rgba(217,164,65,.05));
+  border: 1px solid rgba(217,164,65,.35);
+  box-shadow: 0 8px 20px rgba(217,164,65,.2);
+}
+.brand-text strong { display: block; font-family: Georgia, serif; letter-spacing: .1em; font-size: 13px; }
+.brand-text span { display: block; font-size: 10px; color: var(--muted); letter-spacing: .12em; margin-top: 3px; }
+
+.nav { display: flex; flex-direction: column; gap: 5px; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 12px 14px; border: 1px solid transparent; border-radius: 13px;
+  background: transparent; color: var(--muted); text-align: left; font-size: 13.5px;
+  transition: .22s ease;
+}
+.nav-item:hover { color: var(--text); background: var(--panel); transform: translateX(4px); }
+.nav-item.active {
+  color: var(--text); background: linear-gradient(90deg, var(--gold-soft), transparent);
+  border-color: rgba(217,164,65,.28); font-weight: 600;
+}
+.nav-item.active .nav-icon { filter: drop-shadow(0 0 10px rgba(217,164,65,.65)); }
+.nav-icon { font-size: 18px; width: 24px; text-align: center; }
+
+.sidebar-foot { margin-top: auto; padding: 14px 10px 0; border-top: 1px solid var(--border); }
+.source-status { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 10px; color: var(--muted); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 14px var(--green); animation: pulse 2.6s infinite; }
+.sidebar-foot small { color: var(--muted); font-size: 10px; }
+
+/* ---------- Main ---------- */
+.main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  height: 80px; flex: 0 0 80px; padding: 0 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10, 15, 29, 0.5); backdrop-filter: blur(14px);
+  position: sticky; top: 0; z-index: 30;
+}
+[data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.72); }
+.topbar-left { display: flex; align-items: center; gap: 14px; }
+.topbar h2 { font-size: 19px; }
+.topbar p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.pill {
+  font-size: 11px; padding: 7px 12px; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--muted); background: var(--panel);
+}
+.pill-source { color: var(--gold); border-color: rgba(217,164,65,.3); background: var(--gold-soft); }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--panel); color: var(--text); display: grid; place-items: center; font-size: 17px;
+  transition: .22s;
+}
+.icon-btn:hover { background: var(--panel-2); border-color: var(--border-strong); transform: translateY(-2px) scale(1.05); }
+.mobile-menu { display: none; }
+
+.content { padding: 34px 38px 74px; max-width: 1500px; width: 100%; margin: 0 auto; }
+.view { display: none; animation: fadeUp .45s ease both; }
+.view.active { display: block; }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid; grid-template-columns: 1.3fr .7fr; gap: 42px; align-items: center;
+  padding: 34px 40px 42px; border-radius: 28px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(600px 340px at 90% 10%, rgba(217,164,65,.14), transparent 65%),
+    linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.01));
+  box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.eyebrow { font-size: 11px; letter-spacing: .26em; color: var(--gold); font-weight: 800; margin-bottom: 20px; text-transform: uppercase; }
+.hero h1 { font-size: clamp(36px, 4.2vw, 60px); line-height: 1.06; letter-spacing: -.02em; }
+.hero h1 span { color: var(--gold); font-style: italic; }
+.lead { color: var(--muted); font-size: 16px; line-height: 1.75; margin-top: 22px; max-width: 680px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.btn {
+  border-radius: 13px; border: 1px solid var(--border-strong); padding: 13px 22px;
+  font-size: 14px; font-weight: 700; transition: .25s ease; color: var(--text); background: var(--panel);
+  position: relative; overflow: hidden;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.28); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), #a97618); color: #1b1203;
+  border-color: rgba(217,164,65,.6);
+}
+.btn-ghost { background: transparent; }
+
+.hero-visual { position: relative; height: 300px; display: grid; place-items: center; }
+.orb { position: absolute; border-radius: 50%; filter: blur(1px); }
+.orb-one { width: 260px; height: 260px; background: radial-gradient(circle, rgba(217,164,65,.16), transparent 70%); animation: float 8s ease-in-out infinite; }
+.orb-two { width: 210px; height: 210px; background: radial-gradient(circle, rgba(127,179,213,.14), transparent 70%); transform: translate(80px, 80px); animation: float 10s ease-in-out infinite reverse; }
+.hero-card {
+  width: 88%; max-width: 360px; padding: 26px; border-radius: 20px;
+  background: linear-gradient(150deg, rgba(255,255,255,.13), rgba(255,255,255,.04));
+  border: 1px solid var(--border-strong); box-shadow: var(--shadow);
+  backdrop-filter: blur(10px); transform: rotate(-1.5deg); animation: float 7s ease-in-out infinite;
+}
+.hero-card-top { display: flex; justify-content: space-between; align-items: center; font-size: 17px; }
+.mini-badge { font-size: 9px; letter-spacing: .2em; padding: 6px 10px; border-radius: 999px; color: var(--gold); border: 1px solid rgba(217,164,65,.45); }
+.hero-card p { font-family: Georgia, serif; font-size: 15.5px; line-height: 1.7; margin: 22px 0; font-style: italic; color: var(--text); }
+.hero-card-foot { font-size: 10px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
+
+/* ---------- Stats & features ---------- */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
+.stat {
+  padding: 22px; border-radius: var(--radius); border: 1px solid var(--border);
+  background: var(--panel); display: flex; align-items: center; gap: 18px;
+  animation: fadeUp .5s ease both;
+}
+.stat-icon { font-size: 24px; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--panel-2); transition: transform .35s ease; }
+.stat:hover .stat-icon { transform: rotate(-8deg) scale(1.1); }
+.stat-value { font-family: Georgia, serif; font-size: 28px; line-height: 1; }
+.stat-label { font-size: 11px; color: var(--muted); margin-top: 5px; }
+
+.section-title { display: flex; align-items: baseline; gap: 14px; margin: 42px 0 18px; }
+.section-title h3 { font-size: 23px; }
+.section-title span { font-size: 11px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+
+.feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.feature-card {
+  text-align: left; padding: 26px; border-radius: var(--radius); border: 1px solid var(--border);
+  background: var(--panel); color: var(--text); transition: .3s ease; position: relative; overflow: hidden;
+  animation: fadeUp .55s ease both;
+}
+.feature-card::after { content:""; position:absolute; inset:0; background: radial-gradient(340px 180px at 100% 0, rgba(217,164,65,.1), transparent 70%); opacity:0; transition:.3s; }
+.feature-card:hover { transform: translateY(-6px); border-color: rgba(217,164,65,.4); box-shadow: var(--shadow); }
+.feature-card:hover::after { opacity: 1; }
+.feature-icon {
+  width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; font-size: 23px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); margin-bottom: 20px;
+  animation: popIn .5s ease both;
+}
+.feature-card h4 { font-size: 17.5px; }
+.feature-card p { font-size: 13px; color: var(--muted); line-height: 1.7; margin-top: 11px; min-height: 72px; }
+.feature-link { display: inline-block; margin-top: 18px; font-size: 12px; color: var(--gold); font-weight: 700; }
+.accent-gold { --accent: #d9a441; }
+.accent-blue { --accent: #7fb3d5; }
+.accent-green { --accent: #8fbc8f; }
+.accent-magenta { --accent: #c98ba8; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.step { display: flex; gap: 18px; padding: 22px; border-left: 3px solid var(--gold); background: var(--panel); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; animation: fadeUp .6s ease both; }
+.step > span { font-family: Georgia, serif; color: var(--gold); font-size: 24px; }
+.step strong { font-size: 14px; }
+.step p { color: var(--muted); font-size: 13px; line-height: 1.7; margin-top: 7px; }
+
+/* ---------- Common ---------- */
+.view-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; flex-wrap: wrap; }
+.view-header h3 { font-size: 25px; }
+.view-header p { color: var(--muted); font-size: 13.5px; margin-top: 7px; }
+.badge-soft { font-size: 11px; color: var(--muted); border: 1px solid var(--border); background: var(--panel); padding: 8px 14px; border-radius: 999px; }
+.badge-soft b { color: var(--gold); font-weight: 700; }
+.card { border: 1px solid var(--border); background: var(--panel); border-radius: var(--radius); padding: 22px; animation: fadeUp .5s ease both; }
+.card h4 { font-size: 15.5px; margin-bottom: 11px; }
+.card p, .card li { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.empty-state { text-align: center; color: var(--muted); padding: 56px 24px; border: 1px dashed var(--border); border-radius: var(--radius); animation: fadeUp .5s ease both; }
+.empty-state span { font-size: 36px; display: block; margin-bottom: 16px; }
+.muted { color: var(--muted) !important; }
+code { background: var(--panel-2); padding: 2px 6px; border-radius: 6px; font-size: 12px; color: var(--gold); }
+
+/* ---------- Characters & chat ---------- */
+.character-strip { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 18px; scrollbar-width: thin; }
+.char-card {
+  flex: 0 0 auto; width: 210px; padding: 16px; border-radius: 16px;
+  border: 1px solid var(--border); background: var(--panel); color: var(--text); text-align: left;
+  transition: .3s;
+}
+.char-card:hover { transform: translateY(-4px); border-color: var(--border-strong); box-shadow: var(--shadow); }
+.char-card.active { border-color: var(--gold); background: var(--gold-soft); }
+.char-top { display: flex; align-items: center; gap: 11px; }
+.char-avatar { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; font-size: 22px; background: color-mix(in srgb, var(--accent) 18%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+.char-top strong { font-size: 13px; display: block; font-family: Georgia, serif; }
+.char-top small { font-size: 10px; color: var(--muted); }
+.char-era { font-size: 10px; color: var(--muted); margin-top: 11px; }
+
+.chat-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 20px; }
+.chat-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); display: flex; flex-direction: column; min-height: 680px; overflow: hidden; animation: fadeUp .5s ease both; }
+.chat-head { padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 13px; }
+.chat-head .head-avatar { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; }
+.chat-head strong { display: block; font-family: Georgia, serif; font-size: 15.5px; }
+.chat-head small { color: var(--muted); font-size: 11px; }
+.messages { flex: 1; padding: 24px; overflow-y: auto; max-height: 540px; display: flex; flex-direction: column; gap: 18px; scroll-behavior: smooth; }
+.message { display: flex; flex-direction: column; gap: 10px; max-width: 94%; min-width: 0; }
+.message-user { margin-left: auto; align-items: flex-end; }
+.bubble { padding: 18px 22px; border-radius: 18px; font-size: 17px; line-height: 2; white-space: pre-wrap; max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.message-bot .bubble { background: var(--panel-2); border: 1px solid var(--border); border-top-left-radius: 5px; animation: slideIn .34s cubic-bezier(.2,.8,.2,1) both; }
+.message-user .bubble { background: linear-gradient(135deg, rgba(217,164,65,.22), rgba(217,164,65,.1)); border: 1px solid rgba(217,164,65,.3); border-top-right-radius: 5px; animation: slideIn .28s ease both; }
+.msg-meta { font-size: 10px; color: var(--muted); margin-top: 9px; }
+.evidence { margin-top: 13px; display: flex; flex-direction: column; gap: 10px; }
+.ev-item { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: rgba(0,0,0,.06); animation: fadeUp .45s ease both; }
+.ev-summary { padding: 11px 14px; font-size: 11.5px; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; align-items: center; list-style: none; }
+.ev-summary b { color: var(--gold); }
+.ev-body { padding: 0 16px 16px; font-size: 16px; color: var(--muted); line-height: 2; border-top: 1px solid var(--border); padding-top: 12px; }
+.suggested { padding: 0 22px 16px; display: flex; gap: 9px; flex-wrap: wrap; animation: fadeUp .55s ease both; }
+.suggest-chip { font-size: 11.5px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); transition:.2s; }
+.suggest-chip:hover { color: var(--gold); border-color: rgba(217,164,65,.45); background: var(--gold-soft); }
+.chat-form { display: flex; gap: 11px; padding: 18px 22px; border-top: 1px solid var(--border); }
+.chat-form input { flex: 1; min-width: 0; }
+input[type="text"], input[type="password"] {
+  background: rgba(0,0,0,.12); border: 1px solid var(--border); border-radius: 12px;
+  padding: 13px 15px; color: var(--text); outline: none; font-size: 13.5px; transition: .2s;
+}
+[data-theme="light"] input[type="text"], [data-theme="light"] input[type="password"] { background: rgba(255,255,255,.82); }
+input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold-soft); }
+.typing { display: inline-flex; gap: 5px; align-items: center; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: blink 1.3s infinite; }
+.typing i:nth-child(2) { animation-delay: .25s; } .typing i:nth-child(3) { animation-delay: .5s; }
+.chat-aside { display: flex; flex-direction: column; gap: 14px; }
+.chat-aside .card h4 { font-family: Georgia, serif; font-size: 14px; }
+
+/* ---------- Fact card & comparison ---------- */
+.fact-card { border: 1px solid rgba(217,164,65,.3); background: var(--gold-soft); border-radius: 16px; padding: 17px 19px; margin-bottom: 6px; animation: fadeUp .5s ease both; }
+.fact-card h5 { font-family: Georgia, serif; font-size: 13.5px; color: var(--gold); margin: 0 0 11px; }
+.fact-row { display: flex; gap: 14px; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--border); font-size: 12.5px; }
+.fact-row:first-of-type { border-top: 0; }
+.fact-row span { color: var(--muted); }
+.fact-row b { font-weight: 700; text-align: right; max-width: 64%; color: var(--text); }
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 11px; margin-bottom: 6px; animation: fadeUp .55s ease both; }
+.compare-item { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.compare-item b { font-family: Georgia, serif; font-size: 13.5px; }
+.compare-item small { display: block; color: var(--gold); font-size: 10px; margin: 5px 0 9px; }
+.compare-item p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+/* ---------- Simulations ---------- */
+.sim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.sim-card { text-align: left; color: var(--text); border: 1px solid var(--border); background: var(--panel); border-radius: var(--radius); padding: 24px; transition: .35s; animation: fadeUp .6s ease both; }
+.sim-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: var(--shadow); }
+.sim-icon { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; font-size: 23px; background: color-mix(in srgb, var(--accent) 17%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); animation: popIn .5s ease both; }
+.sim-card h4 { font-size: 17.5px; margin-top: 17px; }
+.sim-year { font-size: 10px; color: var(--gold); letter-spacing: .16em; margin-top: 7px; }
+.sim-card p { font-size: 12.5px; color: var(--muted); line-height: 1.65; margin-top: 13px; }
+.sim-detail { margin-top: 24px; border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; background: var(--panel); animation: fadeUp .5s ease both; }
+.sim-detail h4 { font-size: 20px; }
+.choice-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; margin-top: 20px; }
+.choice-btn { text-align: left; padding: 18px; border-radius: 15px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 13px; transition: .3s; }
+.choice-btn:hover { border-color: var(--gold); transform: translateY(-3px); }
+.result-box { margin-top: 22px; padding: 20px; border-radius: 16px; border: 1px solid var(--border); background: var(--panel-2); animation: fadeUp .5s ease both; }
+.result-head { font-family: Georgia, serif; font-size: 17px; margin-bottom: 11px; }
+.result-head.match { color: var(--green); } .result-head.alternative { color: var(--gold); } .result-head.no_evidence { color: var(--danger); }
+.quote-list { display: flex; flex-direction: column; gap: 11px; margin-top: 13px; }
+.quote { border-left: 3px solid var(--gold); padding: 10px 13px; font-size: 13px; line-height: 1.65; color: var(--muted); background: rgba(0,0,0,.05); }
+.quote b { color: var(--text); display: block; font-size: 11px; margin-bottom: 5px; }
+
+/* ---------- Sources ---------- */
+.toolbar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+.toolbar input { min-width: 300px; flex: 1; max-width: 520px; }
+.filter-chips { display: flex; gap: 9px; }
+.chip { border: 1px solid var(--border); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 8px 15px; font-size: 11.5px; transition: .2s; }
+.chip:hover { color: var(--text); }
+.chip.active { color: var(--gold); border-color: rgba(217,164,65,.5); background: var(--gold-soft); }
+.source-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.source-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; background: var(--panel); display: flex; flex-direction: column; gap: 11px; transition: .3s; animation: fadeUp .55s ease both; }
+.source-card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+.source-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 9px; }
+.source-card h4 { font-size: 15.5px; line-height: 1.4; }
+.type-tag { font-size: 9px; letter-spacing: .1em; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; text-transform: uppercase; }
+.type-tag.article { color: var(--blue); border-color: rgba(127,179,213,.4); }
+.type-tag.textbook { color: var(--gold); border-color: rgba(217,164,65,.45); }
+.source-card p { font-size: 11.5px; color: var(--muted); line-height: 1.6; flex: 1; }
+.source-meta { font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 11px; }
+.source-url { font-size: 9px; color: var(--gold); word-break: break-all; margin-top: 6px; }
+.source-actions { display: flex; gap: 9px; }
+.small-btn { border: 1px solid var(--border); background: var(--panel-2); color: var(--text); border-radius: 10px; padding: 8px 12px; font-size: 11px; transition:.2s; }
+.small-btn:hover { border-color: var(--gold); color: var(--gold); }
+.small-btn.off { opacity: .5; }
+.switch-line { display: flex; align-items: center; gap: 9px; font-size: 10.5px; color: var(--muted); }
+.switch { position: relative; width: 34px; height: 19px; border-radius: 999px; background: rgba(128,128,128,.35); border: 1px solid var(--border); transition: .2s; flex: 0 0 auto; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; transition: .2s; }
+.switch.on { background: var(--gold); border-color: var(--gold); }
+.switch.on::after { transform: translateX(15px); }
+
+/* ---------- Analysis ---------- */
+.analysis-controls { margin-bottom: 20px; }
+.control-block h4 { font-size: 14px; }
+.chip-grid { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 13px; }
+.control-row { display: flex; gap: 13px; margin-top: 20px; }
+.control-row input { flex: 1; }
+.analysis-result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+.analysis-result > .empty-state { grid-column: 1 / -1; }
+.panel-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; background: var(--panel); animation: fadeUp .5s ease both; }
+.panel-card h4 { font-size: 15.5px; margin-bottom: 17px; }
+.big-metrics { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; animation: fadeUp .5s ease both; }
+.metric { border: 1px solid var(--border); border-radius: 15px; padding: 17px; background: var(--panel); }
+.metric b { font-family: Georgia, serif; font-size: 26px; display: block; }
+.metric span { font-size: 11px; color: var(--muted); }
+.bar-item { margin-bottom: 12px; }
+.bar-label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+.bar-track { height: 8px; border-radius: 999px; background: var(--panel-2); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), #a97618); transition: width .7s ease; }
+.bar-fill.blue { background: linear-gradient(90deg, var(--blue), #4b7fa3); }
+.bar-fill.green { background: linear-gradient(90deg, var(--green), #5d8d5d); }
+.coverage-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.coverage-table th, .coverage-table td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: center; }
+.coverage-table th:first-child, .coverage-table td:first-child { text-align: left; }
+.coverage-table th { color: var(--gold); font-weight: 700; font-size: 10px; }
+.coverage-table td { color: var(--muted); }
+.coverage-table .yes { color: var(--green); font-weight: 700; }
+.word-cloud { display: flex; flex-wrap: wrap; gap: 9px; }
+.word-cloud span { padding: 6px 10px; border-radius: 9px; background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+
+/* ---------- Timeline ---------- */
+.timeline { position: relative; padding-left: 38px; }
+.timeline::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(var(--gold), rgba(217,164,65,.15)); }
+.tl-item { position: relative; margin-bottom: 18px; animation: fadeUp .55s ease both; }
+.tl-item::before { content: ""; position: absolute; left: -29px; top: 24px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2.5px solid var(--gold); box-shadow: 0 0 14px rgba(217,164,65,.55); }
+.tl-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 19px 22px; background: var(--panel); transition: .3s; }
+.tl-card:hover { border-color: rgba(217,164,65,.4); transform: translateX(5px); }
+.tl-date { display: inline-block; font-family: Georgia, serif; color: var(--gold); font-size: 13.5px; letter-spacing: .08em; }
+.tl-text { color: var(--text); font-size: 16px; line-height: 1.9; margin: 12px 0; font-family: Georgia, serif; }
+.tl-source { font-size: 12px; color: var(--gold); margin-bottom: 10px; font-style: italic; }
+.tl-tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 13px; }
+.tl-tag { font-size: 10px; color: var(--muted); padding: 5px 9px; border: 1px solid var(--border); border-radius: 999px; }
+.tl-links { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 13px; }
+.tl-links a { font-size: 10px; color: var(--gold); text-decoration: none; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; }
+.tl-links a:hover { border-color: var(--gold); }
+.tl-expand { margin-top: 12px; background: var(--gold-soft); border: 1px solid rgba(217,164,65,.4); color: var(--gold); border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 600; }
+.tl-expand:hover { background: rgba(217,164,65,.25); }
+.tl-full { display: none; margin-top: 14px; }
+.tl-card.expanded .tl-full { display: block; animation: fadeUp .3s ease both; }
+.tl-full-block { border-left: 2px solid var(--gold); padding: 8px 14px; margin-bottom: 14px; background: rgba(0,0,0,.06); }
+.tl-full-src { font-size: 11px; color: var(--gold); margin-bottom: 6px; }
+.tl-full-text { font-family: Georgia, serif; font-size: 16px; line-height: 2; color: var(--text); }
+.tl-card { cursor: pointer; }
+/* ---------- Анализ: подробный разбор ---------- */
+.analysis-result { grid-template-columns: 1fr !important; }
+.src-analysis-card { grid-column: 1 / -1; }
+.src-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.src-card-head h3 { font-size: 20px; }
+.src-desc { font-size: 15px; margin-bottom: 16px; }
+.src-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.src-fact { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 13px; font-size: 13px; color: var(--muted); }
+.src-fact b { color: var(--text); }
+.src-block { margin-bottom: 18px; }
+.src-block h5 { font-family: Georgia, serif; font-size: 14px; color: var(--gold); margin-bottom: 10px; }
+.src-section { border-left: 2px solid var(--gold); padding: 10px 14px; margin-bottom: 12px; background: rgba(0,0,0,.06); }
+.src-section-h { font-size: 11px; color: var(--gold); margin-bottom: 6px; }
+.src-section-t { font-family: Georgia, serif; font-size: 16px; line-height: 1.9; color: var(--text); }
+/* ---------- Симуляции: 4 формата ---------- */
+.sim-formats-bar { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 8px; }
+.sim-format-head { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.sim-format-head span { font-size: 22px; }
+.sim-format-head b { display: block; font-size: 13px; }
+.sim-format-head small { display: block; font-size: 10px; color: var(--muted); }
+.sim-situation { font-size: 16px; line-height: 1.8; color: var(--text); background: var(--gold-soft); border-left: 3px solid var(--gold); padding: 14px 16px; border-radius: 0 12px 12px 0; margin: 14px 0; }
+.tm-slider { width: 100%; accent-color: var(--gold); margin: 20px 0; }
+.tm-display { background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+.tm-era { font-family: Georgia, serif; font-size: 28px; color: var(--gold); }
+.tm-text { font-family: Georgia, serif; font-size: 16px; line-height: 1.9; margin-top: 12px; }
+.craft-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0; }
+.craft-step { text-align: left; background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; font-size: 14px; }
+.craft-step.done { background: var(--gold-soft); border-color: var(--gold); opacity: .6; }
+.craft-fact { font-size: 14px; color: var(--muted); background: var(--panel); border-radius: 12px; padding: 14px 16px; margin-top: 14px; border-left: 2px solid var(--gold); }
+.tactical-map { position: relative; height: 200px; background: radial-gradient(circle at 50% 50%, rgba(127,179,213,.15), var(--panel)); border: 1px solid var(--border); border-radius: 16px; margin: 20px 0; }
+.map-point { position: absolute; top: 45%; transform: translate(-50%,-50%); width: 40px; height: 40px; border-radius: 50%; background: var(--gold); border: 2px solid var(--bg); font-weight: 700; box-shadow: 0 0 16px rgba(217,164,65,.6); animation: pulse 2s infinite; }
+.map-point.active { background: var(--green); transform: translate(-50%,-50%) scale(1.2); }
+
+/* ---------- About ---------- */
+.about-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.about-card.wide { grid-column: 1 / -1; margin-top: 18px; }
+.clean-list { padding-left: 20px; }
+.clean-list li { margin-bottom: 9px; }
+.clean-list b { color: var(--text); }
+.settings-form { display: grid; gap: 11px; margin-top: 15px; }
+.settings-form label { font-size: 11px; color: var(--muted); display: grid; gap: 6px; }
+.settings-form label.check { display: flex; align-items: center; gap: 9px; font-size: 12px; }
+.settings-form .btn { justify-self: start; margin-top: 5px; }
+
+/* ---------- Modal & toast ---------- */
+.modal { position: fixed; inset: 0; z-index: 110; display: none; }
+.modal.open { display: grid; place-items: center; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(3,7,16,.76); backdrop-filter: blur(6px); animation: fadeIn .25s ease; }
+.modal-panel { position: relative; width: min(900px, 94vw); max-height: 90vh; display: flex; flex-direction: column; border-radius: 24px; border: 1px solid var(--border-strong); background: var(--bg-2); box-shadow: var(--shadow); animation: popUp .3s ease; overflow: hidden; }
+.modal-head { padding: 22px 26px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.modal-head h3 { font-size: 20px; }
+.modal-head p { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.modal-body { padding: 24px 26px; overflow-y: auto; }
+.doc-note { font-size: 12px; color: var(--muted); border-left: 3px solid var(--gold); padding: 12px 16px; background: var(--panel); margin-bottom: 20px; line-height: 1.7; }
+.doc-section { margin-bottom: 22px; }
+.doc-section > h5 { font-family: Georgia, serif; color: var(--gold); font-size: 13.5px; margin: 0 0 11px; letter-spacing: .05em; }
+.doc-text { font-family: Georgia, serif; font-size: 17px; line-height: 2.1; white-space: pre-wrap; color: var(--text); }
+mark { background: rgba(217,164,65,.32); color: inherit; border-radius: 3px; padding: 0 2px; }
+.toast-wrap { position: fixed; right: 26px; bottom: 26px; z-index: 210; display: flex; flex-direction: column; gap: 11px; pointer-events: none; }
+.toast { pointer-events: auto; padding: 14px 20px; border-radius: 13px; border: 1px solid var(--border-strong); background: var(--bg-3); box-shadow: var(--shadow); font-size: 13px; animation: slideUp .28s ease both; }
+
+/* ---------- Animations ---------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-12px) rotate(-0.5deg); } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes blink { 0%,80%,100% { opacity: .25; transform: scale(.8); } 40% { opacity: 1; transform: scale(1.25); } }
+@keyframes popIn { from { opacity: 0; transform: translateY(-6px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes popUp { from { opacity: 0; transform: scale(.94) translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drift { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(45px,-35px,0) scale(1.1); } }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes pulse-glow { 0%,100% { box-shadow: 0 0 0 0 rgba(217,164,65,.4); } 50% { box-shadow: 0 0 20px 6px rgba(217,164,65,.3); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes float-slow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.feature-card:nth-child(1) { transition-delay: .06s; }
+.feature-card:nth-child(2) { transition-delay: .13s; }
+.feature-card:nth-child(3) { transition-delay: .2s; }
+.feature-card:nth-child(4) { transition-delay: .27s; }
+.stat:nth-child(1) { transition-delay: .04s; } .stat:nth-child(2) { transition-delay: .1s; }
+.stat:nth-child(3) { transition-delay: .16s; } .stat:nth-child(4) { transition-delay: .22s; }
+.sim-card:hover .sim-icon { animation: popIn .5s ease; }
+body::after {
+  content: ""; position: fixed; width: 700px; height: 700px; right: -240px; bottom: -300px;
+  border-radius: 50%; pointer-events: none; z-index: 0; opacity: .14;
+  background: radial-gradient(circle, var(--gold), transparent 68%); animation: drift 20s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+@media (max-width: 1180px) {
+  .feature-grid, .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .sim-grid, .source-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .analysis-result { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .sidebar { position: fixed; z-index: 60; transform: translateX(-100%); transition: .28s; box-shadow: var(--shadow); }
+  .sidebar.open { transform: none; }
+  .mobile-menu { display: grid; }
+  .content { padding: 26px 20px 64px; }
+  .topbar { padding: 0 20px; }
+  .chat-layout { grid-template-columns: 1fr; }
+  .chat-aside { flex-direction: row; flex-wrap: wrap; }
+  .chat-aside .card { flex: 1 1 240px; }
+}
+@media (max-width: 640px) {
+  .stats-row, .feature-grid, .sim-grid, .source-grid, .analysis-result, .about-grid, .steps, .choice-list { grid-template-columns: 1fr; }
+  .big-metrics { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 36px; }
+  .topbar p { display: none; }
+  .control-row { flex-direction: column; }
+}
+.lift { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+.lift:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.28); }
+.stat:hover { transform: translateY(-3px); }
+.source-card:hover { transform: translateY(-4px); }
+.sim-card:hover { transform: translateY(-5px); }
+.feature-card:hover { transform: translateY(-6px); }
+
+/* ---------- Поповер тем ---------- */
+.theme-wrap { position: relative; }
+.theme-pop {
+  display: none; position: absolute; right: 0; top: 48px; z-index: 50;
+  width: 224px; padding: 10px; border-radius: 15px; border: 1px solid var(--border-strong);
+  background: var(--bg-2); box-shadow: var(--shadow); animation: popIn .2s ease;
+}
+.theme-wrap.open .theme-pop { display: block; }
+.theme-pop-title { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding: 6px 8px 10px; }
+.theme-pop button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--text); font-size: 12px; text-align: left; }
+.theme-pop button:hover { background: var(--panel); }
+.theme-pop button.active { border-color: rgba(217,164,65,.45); background: var(--gold-soft); color: var(--gold); }
+.theme-pop small { margin-left: auto; color: var(--muted); font-size: 9px; }
+.swatch { width: 20px; height: 20px; border-radius: 7px; border: 1px solid var(--border-strong); flex: 0 0 auto; }
+.sw-dark { background: linear-gradient(135deg, #0a0f1d 50%, #d9a441 50%); }
+.sw-light { background: linear-gradient(135deg, #f3f1ea 50%, #a97618 50%); }
+.sw-sepia { background: linear-gradient(135deg, #f4ead4 50%, #9b6b1f 50%); }
+.sw-midnight { background: linear-gradient(135deg, #050915 50%, #8ab4ff 50%); }
+.sw-emerald { background: linear-gradient(135deg, #091310 50%, #86d3a6 50%); }
+.sw-slate { background: linear-gradient(135deg, #0f1522 50%, #8fa8c8 50%); }
+.sw-amber { background: linear-gradient(135deg, #1b0f03 50%, #e8b95f 50%); }
+.sw-ink { background: linear-gradient(135deg, #070a0c 50%, #c9a227 50%); }
+
+/* ---------- Анализ: крупный читаемый шрифт ---------- */
+.analysis-result .muted { font-size: 15px !important; line-height: 1.8 !important; }
+.analysis-result .metric b { font-size: 30px !important; }
+.analysis-result .metric span { font-size: 13px !important; }
+.analysis-result .bar-label span { font-size: 15px !important; }
+.word-cloud span { font-size: 15px !important; padding: 8px 14px !important; }
+.coverage-table th, .coverage-table td { font-size: 13px !important; }
+.panel-card h4 { font-size: 17px !important; }
+.panel-card p.muted { font-size: 15px !important; line-height: 1.8 !important; }
+/* ---------- Хронология: крупный читаемый шрифт ---------- */
+.tl-text { font-size: 17px !important; line-height: 2 !important; }
+.tl-source { font-size: 13px !important; }
+.tl-date { font-size: 14px !important; }
+.tl-card h4 { font-size: 18px !important; }
+/* ---------- Читатель источников: крупный шрифт ---------- */
+.doc-text { font-size: 18px !important; line-height: 2.1 !important; }
+.doc-section > h5 { font-size: 15px !important; margin-bottom: 12px !important; }
+.doc-note { font-size: 14px !important; line-height: 1.8 !important; }
+/* ---------- Сообщения чата: крупный шрифт ---------- */
+.bubble { font-size: 17px !important; line-height: 2 !important; }
+.ev-body { font-size: 16px !important; line-height: 2 !important; }
+</style>
+</head>
+<body data-theme="dark">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">🏛️</div>
+      <div class="brand-text">
+        <strong>ЖИВАЯ ИСТОРИЯ</strong>
+        <span>Беларусь · по источникам</span>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="home"><span class="nav-icon">🏠</span><span>Главная</span></button>
+      <button class="nav-item" data-view="chat"><span class="nav-icon">💬</span><span>Диалог с эпохой</span></button>
+      <button class="nav-item" data-view="simulations"><span class="nav-icon">🎭</span><span>Симуляции</span></button>
+      <button class="nav-item" data-view="sources"><span class="nav-icon">📚</span><span>Источники</span></button>
+      <button class="nav-item" data-view="analysis"><span class="nav-icon">📊</span><span>Анализ источников</span></button>
+      <button class="nav-item" data-view="timeline"><span class="nav-icon">🕰️</span><span>Хронология</span></button>
+      <button class="nav-item" data-view="about"><span class="nav-icon">ℹ️</span><span>О проекте</span></button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="source-status"><span class="dot"></span><span id="sidebarCount">загрузка…</span></div>
+      <small>Дипломный проект · 2026</small>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-btn" id="mobileMenu" title="Меню">☰</button>
+        <div>
+          <h2 id="viewTitle">Главная</h2>
+          <p id="viewSubtitle">История Беларуси, рассказанная её источниками</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="pill pill-source" id="topSourceCount">— источников</span>
+        <div class="theme-wrap">
+          <button class="icon-btn" id="themeToggle" title="Оформление">🎨</button>
+          <div class="theme-pop" id="themePop">
+            <div class="theme-pop-title">Оформление</div>
+            <button data-theme-value="dark"><span class="swatch sw-dark"></span>Тёмная <small>архив</small></button>
+            <button data-theme-value="light"><span class="swatch sw-light"></span>Светлая <small>пергамент</small></button>
+            <button data-theme-value="sepia"><span class="swatch sw-sepia"></span>Сепия <small>старая бумага</small></button>
+            <button data-theme-value="midnight"><span class="swatch sw-midnight"></span>Полночь <small>синяя ночь</small></button>
+            <button data-theme-value="emerald"><span class="swatch sw-emerald"></span>Изумруд <small>музей</small></button>
+            <button data-theme-value="slate"><span class="swatch sw-slate"></span>Сланец <small>архивный</small></button>
+            <button data-theme-value="amber"><span class="swatch sw-amber"></span>Янтарь <small>рукописный</small></button>
+            <button data-theme-value="ink"><span class="swatch sw-ink"></span>Чернила <small>старой книги</small></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <!-- ГЛАВНАЯ -->
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">ИНТЕРАКТИВНЫЙ ИСТОРИЧЕСКИЙ ЭКСКУРСОВОД</div>
+            <h1>История Беларуси<br><span>оживает в диалоге</span></h1>
+            <p class="lead">Персонажи прошлого отвечают на ваши вопросы, симуляции показывают
+              развилки истории, а аналитик сопоставляет источники. Ни одного выдуманного факта:
+              каждый ответ содержит цитату и ссылку на исходный текст.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary lift" data-go="chat">Начать диалог <span>→</span></button>
+              <button class="btn btn-ghost lift" data-go="simulations">Попробовать симуляцию</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orb orb-one"></div><div class="orb orb-two"></div>
+            <div class="hero-card lift floatCard">
+              <div class="hero-card-top"><span class="mini-badge">ИСТОЧНИК</span><span>📜</span></div>
+              <p>«…fragment текста, который можно проверить…»</p>
+              <div class="hero-card-foot">Учебная глава · ВКЛ · 1569</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-row lift" id="statsRow"></div>
+
+        <div class="section-title"><h3>Что умеет программа</h3><span>четыре равных раздела</span></div>
+        <div class="feature-grid">
+          <button class="feature-card lift" data-go="chat">
+            <div class="feature-icon floatCard" style="--accent:#d9a441">💬</div>
+            <h4>Голоса эпохи</h4>
+            <p>Скорина, Витовт, Машеров, Янка Купала и архивариус. Разговор живой, но каждое слово проверено текстом.</p>
+            <span class="feature-link">Открыть диалог →</span>
+          </button>
+          <button class="feature-card lift" data-go="simulations">
+            <div class="feature-icon floatCard" style="--accent:#7fb3d5">🎭</div>
+            <h4>Исторические симуляции</h4>
+            <p>Сделайте выбор в развилке 1410, 1517, 1569, 1941, 1944 или 1991 года и сравните его с источниками.</p>
+            <span class="feature-link">К симуляциям →</span>
+          </button>
+          <button class="feature-card lift" data-go="analysis">
+            <div class="feature-icon floatCard" style="--accent:#8fbc8f">📊</div>
+            <h4>Анализ источников</h4>
+            <p>Частотный анализ, покрытие тем, хронология упоминаний и общие термины разных текстов.</p>
+            <span class="feature-link">Анализировать →</span>
+          </button>
+          <button class="feature-card lift" data-go="sources">
+            <div class="feature-icon floatCard" style="--accent:#c98ba8">📚</div>
+            <h4>База источников</h4>
+            <p>Учебная глава и открытые статьи. Можно читать, искать и отключать источники — это меняет ответы.</p>
+            <span class="feature-link">Открыть базу →</span>
+          </button>
+        </div>
+
+        <div class="section-title"><h3>Как устроен «честный» ответ</h3><span>три правила</span></div>
+        <div class="steps">
+          <div class="step lift"><span>01</span><div><strong>Поиск по базе</strong><p>Вопрос превращается в запрос к локальному индексу фрагментов.</p></div></div>
+          <div class="step lift"><span>02</span><div><strong>Только цитаты</strong><p>Ответ собирается из найденных отрывков с указанием источника и раздела.</p></div></div>
+          <div class="step lift"><span>03</span><div><strong>Честный отказ</strong><p>Если подтверждения нет, программа говорит: «в источниках сведений нет».</p></div></div>
+        </div>
+      </section>
+
+      <!-- ДИАЛОГ -->
+      <section class="view" id="view-chat">
+        <div class="view-header">
+          <div><h3>Диалог с эпохой</h3><p>Выберите персонажа и задайте вопрос по истории Беларуси</p></div>
+          <span class="badge-soft">режим: <b>локальный поиск</b></span>
+        </div>
+        <div class="character-strip" id="characterStrip"></div>
+        <div class="chat-layout lift">
+          <div class="chat-card lift">
+            <div class="chat-head" id="chatHead"></div>
+            <div class="messages" id="messages">
+              <div class="message message-bot">
+                <div class="bubble">Здравствуйте. Я отвечаю только по текстам, которые лежат в моей базе источников. Спросите меня о Беларуси — и вы увидите цитаты с указанием источника.</div>
+              </div>
+            </div>
+            <div class="suggested" id="suggested"></div>
+            <form class="chat-form" id="chatForm">
+              <input type="text" id="chatInput" autocomplete="off" maxlength="500" placeholder="Например: что известно о Скорине?">
+              <button class="btn btn-primary lift" type="submit" id="sendBtn">Спросить →</button>
+            </form>
+          </div>
+          <aside class="chat-aside">
+            <div class="card lift" id="characterCard"></div>
+            <div class="card lift principle-card">
+              <h4>Принцип ответа</h4>
+              <p>Персонаж может говорить «от лица эпохи», но не может придумывать факты. Каждое утверждение сопровождается фрагментом из базы.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- СИМУЛЯЦИИ -->
+      <section class="view" id="view-simulations">
+        <div class="view-header">
+          <div><h3>Исторические симуляции</h3><p>Сделайте выбор — и сверьте его с тем, что зафиксировано в источниках</p></div>
+        </div>
+        <div class="sim-grid" id="simGrid"></div>
+        <div id="simDetail"></div>
+      </section>
+
+      <!-- ИСТОЧНИКИ -->
+      <section class="view" id="view-sources">
+        <div class="view-header">
+          <div><h3>База источников</h3><p>Читайте, ищите и управляйте набором текстов — от этого зависят ответы</p></div>
+          <span class="badge-soft" id="sourcesMeta">—</span>
+        </div>
+        <div class="toolbar">
+          <input type="text" id="sourceSearch" placeholder="Поиск по названию, типу, автору…">
+          <div class="filter-chips" id="sourceFilters">
+            <button class="chip active" data-type="all">Все</button>
+            <button class="chip" data-type="учебник">Учебник</button>
+            <button class="chip" data-type="article">Статья</button>
+          </div>
+        </div>
+        <div class="source-grid" id="sourceGrid"></div>
+        <div class="panel-card lift" style="margin-top:24px">
+          <h4>Как это работает</h4>
+          <p class="muted">Отключите источники, которые не хотите использовать — ответы персонажей будут строиться только из оставшихся текстов. Все источники включены по умолчанию.</p>
+        </div>
+      </section>
+
+      <!-- АНАЛИЗ -->
+      <section class="view" id="view-analysis">
+        <div class="view-header">
+          <div><h3>Анализ источников</h3><p>Количественный взгляд на тексты: только подсчёты, без интерпретаций</p></div>
+        </div>
+        <div class="card lift analysis-controls">
+          <div class="control-block">
+            <h4>Источники для анализа</h4>
+            <div class="chip-grid" id="analysisSources"></div>
+          </div>
+          <div class="control-row">
+            <input type="text" id="analysisQuery" placeholder="Дополнительный запрос (необязательно)">
+            <button class="btn btn-primary lift" id="runAnalysis">Проанализировать →</button>
+          </div>
+        </div>
+        <div id="analysisResult" class="analysis-result"></div>
+      </section>
+
+      <!-- ХРОНОЛОГИЯ -->
+      <section class="view" id="view-timeline">
+        <div class="view-header">
+          <div><h3>Хронология</h3><p>События и даты с цитатами из источников</p></div>
+          <span class="badge-soft">каждая дата — с текстом из источника</span>
+        </div>
+        <div class="timeline" id="timelineList"></div>
+      </section>
+
+      <!-- О ПРОЕКТЕ -->
+      <section class="view" id="view-about">
+        <div class="view-header"><div><h3>О проекте</h3><p>Архитектура, принципы и запуск</p></div></div>
+        <div class="about-grid">
+          <div class="card lift about-card">
+            <h4>Идея</h4>
+            <p>«Живая история: Беларусь» — статический дипломный проект. ИИ-персонажи оживляют прошлое, но их слова ограничены заранее загруженными текстами: учебной главой и открытыми энциклопедическими статьями.</p>
+            <p class="muted">Это принципиальная позиция программы: она отличает источник от домысла и показывает пользователю, откуда взялось каждое утверждение.</p>
+          </div>
+          <div class="card lift about-card">
+            <h4>Техническая архитектура</h4>
+            <ul class="clean-list">
+              <li><b>HTML / CSS / ванильный JavaScript</b> — интерфейс без сборщиков и тяжёлых зависимостей.</li>
+              <li><b>Статический TF-IDF индекс</b> — поиск по фрагментам прямо в браузере, без сервера.</li>
+              <li><b>GitHub Pages</b> — можно разместить бесплатно, никакого бэкенда не требуется.</li>
+              <li><b>База знаний</b> — встроена в файл index.html.</li>
+            </ul>
+          </div>
+          <div class="card lift about-card">
+            <h4>Запуск</h4>
+            <ol class="clean-list">
+              <li>Откройте <code>index.html</code> в браузере.</li>
+              <li>Для GitHub Pages: загрузите весь репозиторий и включите Pages в настройках репозитория.</li>
+            </ol>
+            <p class="muted">Все данные хранятся локально, интернет не требуется после первой загрузки.</p>
+          </div>
+          <div class="card lift about-card wide">
+            <h4>Источники и лицензия</h4>
+            <p class="muted">Тексты статей получены из открытых энциклопедических источников и используются в учебных целях с сохранением авторства и ссылок.</p>
+            <p id="aboutSourceList"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Читатель источников -->
+<div class="modal" id="sourceModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div><h3 id="modalTitle">Источник</h3><p id="modalMeta"></p></div>
+      <button class="icon-btn" data-close-modal title="Закрыть">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+// ============================================================
+// База знаний по истории Беларуси (встроена для статического хостинга)
+// ============================================================
+const CORPUS_DATA = {
+  "sources": [
+    {
+      "id": "textbook_by",
+      "title": "История Беларуси. Учебная глава",
+      "type": "учебник",
+      "author": "Авторский коллектив",
+      "period": "древность — XXI в.",
+      "url": "",
+      "description": "Расширенная учебная глава по истории белорусских земель от древности до наших дней.",
+      "chunks": [
+        {"section": "Древность. Племена на территории Беларуси", "text": "На территории современной Беларуси в VI—IX веках жили восточнославянские племена: кривичи, древляне, радимичи, вятичи, дреговичы. Крупнейшими поселениями становились Полоцк, Турович, Пинск, Гродно, Витебск, Могилёв, Минск. Племена занимались земледелием, скотоводством, охотой, ремеслами. В IX—XI веках начали формироваться первые княжения."},
+        {"section": "Полоцкое княжество (X—XII вв.)", "text": "Полоцкое княжество — одно из древнейших государств на территории Беларуси. Первое упоминание Полоцка относится к 862 году. Князь Рогволод сделал Полоцк крупным центром торговли и культуры. В 10—11 веках княжество достигло своего расцвета. Полоцские князья чеканили собственную монету, вели торговлю с Западной Европой и Русью."},
+        {"section": "Туровско-Пинское княжество", "text": "Туровское княжество возникло в XI веке на юге современной Беларуси. Туровские князья пользовались большим влиянием в Киеве. Князь Афанасий Брячиславич считается одним из наиболее известных правителей Турова. Княжество было известно своими ремесленниками и торговцами."},
+        {"section": "Великое княжество Литовское (XIII—XVIII вв.)", "text": "В XIII веке на северо-западе современной Беларуси形成лялось Великое княжество Литовское (ВКЛ). Белорусские земли вошли в его состав. Официальным языком государства был старобелорусский (русинский) язык. ВКЛ достигло наибольшего расцвета при Витовте (ок. 1350—1430), когда его территории простирались от Балтийского до Черного моря."},
+        {"section": "Грюнвальдская битва (1410)", "text": "Грюнвальдская битва 15 июля 1410 года — одно из крупнейших сражений Средневековья. Войска Великого княжества Литовского под руководством Витовта и Королевство Польши под руководством Владислава Ягойлло разгромили Тевтонский Орден. Участие белорусских земель в битве подтверждено летописями."},
+        {"section": "Франциск Скорина (ок. 1486 — 1551 или 1552)", "text": "Франциск Скорина — белорусский первопечатник, гуманист, переводчик, издатель, мыслитель Эпохи Возрождения. Родился в Полоцке. Обучался в Кракове и в İtalском университете Padova, получил степень доктора медицины. В 1517 году в Праге напечатал «Псалтырь» — первую печатную книгу на языке, близком к белорусскому. Всего издал 23 книги Библии на белорусском языке. В 1520—1525 годах работал в Вильне, где напечатал «Апостол», «Псалтирь», «Четьи-Минеи». Книги Скорини имели значение для развития белорусского языка и книжной культуры."},
+        {"section": "Статуты Великого княжества Литовского", "text": "Статут ВКЛ — свод законов 1529, 1566 и 1588 годов. Это один из первых в Европе кодифицированных законов, написанный на старобелорусском языке. Первый Статут (1529) был издан в Вильне. Второй Статут (1566) — в Вильне. Третий Статут (1588) — в Вильне. Статут определял порядок судопроизводства, наказания за преступления, права граждан и порядок управления государством. Действовал до конца XVIII века."},
+        {"section": "Люблинская уния (1569)", "text": "Люблинская уния 1569 года — объединение Великого княжества Литовского и Королевства Польши в Rzeczpospolitą. ВКЛ сохранил собственное правительство, армию, казначейство и законы (Статут), но получил общего короля и сейм с Польшей."},
+        {"section": "Брестская уния (1596)", "text": "Брестская уния 1596 года — церковь на территории ВКЛ разделена на православную и греко-католическую (униатскую). Уния была заключена на Брестском соборе. Это вызвало сопротивление части населения и полемику между церковными деятелями."},
+        {"section": "Война 1654—1667 и Северная война 1700—1721", "text": "В середине XVII века на территории Беларуси развернулась русско-польская война 1654—1667. В начале XVIII века в ходе Северной войны 1700—1721 войска России и Швеции вели сражения на белорусских землях. Битва при Головчине (1708) стала одним из ключевых событий войны."},
+        {"section": "Разделы Rzeczpospolitej (1772, 1793, 1795)", "text": "В конце XVIII века Rzeczpospolita была разделена между Россией, Австрией и Прузией. Белорусские земли перешли к Российской империи. Это означало конец существования ВКЛ как государства. Начался период распространения русского языка и православной церкви на территории современной Беларуси."},
+        {"section": "XIX век: восстания 1830—1831 и 1863—1864", "text": "В XIX веке на территории Беларуси проходили антиимператорские восстания. Восстание 1830—1831 (Ноябрьское) и восстание 1863—1864 (Январское) возглавлялись шляхетой и интеллигенцией. Кастусь Калиновский — один из лидеров восстания 1863—1864 на белорусских землях. После подавления восстаний началась русификация, закрывались католические костёлы."},
+        {"section": "Развитие белорусской культуры в XIX веке", "text": "В XIX веке развивалась белорусская национальная культура. Франциск Богушевич считается отцом современной белорусской литературы. Элла ЛевASHевич писала произведения на белорусском языке. Оптимат Пацуевич публиковал статьи и стихи. В 1906 году в Вильне вышла первая белорусская газета «Наша Нива»."},
+        {"section": "Первая мировая война и 1917 год", "text": "В ходе Первой мировой войны на территории Беларуси шли ожесточённые сражения между германскими и русскими войсками. После Февральской революции 1917 года на белорусских землях началось национальное возрождение. В марте 1918 года была проглашена Белорусская Народная Республика (БНР), которая существовала до 1919 года."},
+        {"section": "Образование БССР (1919) и западная Беларусь", "text": "1 января 1919 года образована Белорусская Советская Социалистическая Республика (БССР). По Рижскому миру 1921 года западная часть белорусских земель отошла к Польше. В 1939 году после начала Второй мировой войны западные земли воссоединились с БССР."},
+        {"section": "Великая Отечественная война (1941—1944)", "text": "22 июня 1941 года нацистская Германия напала на СССР. Территория Беларуси была оккупирована. Началось массовое уничтожение населения, холокост, создание гетто. На оккупированной территории развернулось мощное партизанское движение. К лету 1944 года в Беларуси действовали более 1 тысячи партизанских бригад и отрядов. Белорусская операция («Багратион») июня—июля 1944 года освободила территорию от нацистов. Минск освобождён 3 июля 1944 года."},
+        {"section": "Пётр Машеров (1918 — 1980)", "text": "Пётр Миронович Машеров — советский государственный и партийный деятель. В годы Великой Отечественной войны командовал партизанской бригадой в Белоруссии. После войны — Первый секретарь ЦК КПБ (1965—1980). Инициировал восстановление экономики Белорусской ССР, развитие промышленности и науки. Погиб в автокатастрофе в 1980 году."},
+        {"section": "Янка Купала (1882 — 1942)", "text": "Янка Купала — белорусский поэт, драматург, переводчик, один из основателей современной белорусской литературы. Родился в деревне Виязянка. Автор поэмы «Тарас на парне», пьесы «В связи с жизнью», многочисленных стихотворений о Родине. Умер в заключении в нацистском лагере в 1942 году."},
+        {"section": "Независимость Беларуси (1991)", "text": "25 августа 1991 года Верховный Совет Белорусской ССР принял Декларацию о суверенитете и независимости Республики Беларусь. 19 декабря 1991 года Беларусь подписала Беловежские соглашения о распаде СССР и создании Содружества Независимых Государств (СНГ). 3 июля отмечается День независимости Республики Беларусь в честь освобождения Минска в 1944 году."},
+        {"section": "Минск — столица Беларуси", "text": "Минск — столица Республики Беларусь. Первое упоминание относится к 1067 году. В XIV веке входил в состав Великого княжества Литовского. В 1793 году перешёл к Российской империи. В 1919 году стал столицей БССР. Во время войны город был почти полностью разрушен, после восстановлен. Сегодня Минск — крупный индустриальный и культурный центр."},
+        {"section": "Язык и письменность", "text": "Старобелорусский язык был официальным в ВКЛ до конца XVII века. Белорусская книжная культура восходит к рукописям XI—XV веков. Первая печатная книга — «Псалтырь» Франциска Скорины (1517, Прага). В XIX—XX веках формировался современный белорусский литературный язык на основе народных говоров."}
+      ]
+    },
+    {
+      "id": "hist_by",
+      "title": "История Беларуси. Статьи",
+      "type": "article",
+      "author": "Локальная база знаний",
+      "period": "VIII в. — XXI в.",
+      "url": "",
+      "description": "Расширенные исторические статьи о ключевых событиях и личностях Беларуси.",
+      "chunks": [
+        {"section": "IX век: первые поселения", "text": "В IX веке на территории Беларуси жили восточнославянские племена: кривичи, древляне, радимичи. Крупнейшие города — Полоцк, Турович, Пинск, Гродно. Племена занимались земледелием, ремеслами и торговлей."},
+        {"section": "XII век: княжения", "text": "XII век — время развития княжений на белорусских землях: Полоцкое, Туровское, Гродненское, Витебское, Могилёвское, Минское княжества."},
+        {"section": "XIII век: образование ВКЛ", "text": "XIII век — образование Великого княжества Литовского на основе литовских и белорусских земель. Минск впервые упоминается в 1067, а в XIII веке становится центром княжества."},
+        {"section": "XV век: расцвет ВКЛ", "text": "XV век — расцвет ВКЛ, Грюнвальдская битва 1410, развитие старобелорусского письменного языка, первым печатником становится Франциск Скорина."},
+        {"section": "XVI век: Статуты и унии", "text": "XVI век — Статуты ВКЛ (1529, 1566), Люблинская уния 1569, Брестская уния 1596, развитие культуры и образования."},
+        {"section": "XVII—XVIII вв.: войны и разделы", "text": "Война 1654—1667, Северная война 1700—1721, разделы Rzeczpospolitej (1772, 1793, 1795) — белорусские земли переходят к Российской империи."},
+        {"section": "XIX век: восстания и культура", "text": "Восстания 1830—1831 и 1863—1864, развитие белорусской национальной культуры, деятельность Франциска Богушевича, Эллы ЛевASHевич, Оптимата Пацуевича."},
+        {"section": "XX век: войны и советская эпоха", "text": "XX век — Первая мировая война, Октябрьская революция 1917, образование БНР (1918) и БССР (1919), западная часть под Польшей (1921), воссоединение в БССР (1939)."},
+        {"section": "Великая Отечественная война", "text": "1941—1944 — оккупация Беларуси нацистской Германией, холокост, партизанское движение, освобождение в ходе операции «Багратион» 1944, большие потери населения."},
+        {"section": "Послевоенный период", "text": "1945—1991 — восстановление экономики, развитие промышленности и науки, деятельность Петра Машерова, движение за возрождение белорусского языка и культуры в конце 1980-х."},
+        {"section": "1991—2000-е", "text": "1991 — провозглашение независимости. 1994 — первый президент Александр Лукашенко. 1996 — новая Конституция. 2000-е — интеграция в Союзное государство с Россией."}
+      ]
+    },
+    {
+      "id": "hist_polotsk",
+      "title": "Полоцкое княжество. История и культура",
+      "type": "article",
+      "author": "Историко-архивный институт",
+      "period": "X—XIII вв.",
+      "url": "",
+      "description": "История одного из древнейших княжеств на территории Беларуси.",
+      "chunks": [
+        {"section": "Основание Полоцка", "text": "Первое упоминание Полоцка относится к 862 году. Город расположен на берегу реки Западная Двина и стал важным торговым центром на пути «из варяг в греки»."},
+        {"section": "Князь Рогволод", "text": "Князь Рогволод (конец X — начало XI в.) сделал Полоцк столицей крупного княжества. При нем город процветал, здесь чеканили собственную монету."},
+        {"section": "Евфросия Полоцкая", "text": "Евфросия Полоцкая (ок. 1110—1167) — первая канонизированная святая Белоруссии, основательница Спасо-Евфросиниевского монастыря, просветительница и благотворительница."},
+        {"section": "Культура Полоцкого княжества", "text": "В Полоцком княжестве развивалось книжное дело, иконопись, зодчество. Сохранились архитектурные памятники XI—XII веков, в том числе Спасо-Преображенская церковь."}
+      ]
+    },
+    {
+      "id": "hist_vkl",
+      "title": "Великое княжество Литовское. Государство и право",
+      "type": "article",
+      "author": "Историко-правовой институт",
+      "period": "XIII—XVIII вв.",
+      "url": "",
+      "description": "История ВКЛ, его устройство, законы и роль белорусских земель.",
+      "chunks": [
+        {"section": "Образование ВКЛ", "text": "Великое княжество Литовское образовалось в XIII веке на базе литовских и белорусских земель. Оно стало одним из крупнейших государств Европы в XV веке."},
+        {"section": "Статут ВКЛ 1529", "text": "Первый Статут ВКЛ (1529) — свод законов, написанный на старобелорусском языке. Он регулировал гражданские, уголовные и процессуальные нормы."},
+        {"section": "Статут ВКЛ 1588", "text": "Третий Статут (1588) считается одним из самых прогрессивных кодексов своего времени. Он действовал на территории Белоруссии до конца XVIII века."},
+        {"section": "Язык и культура ВКЛ", "text": "Официальным языком ВКЛ был старобелорусский (русинский). На нем вели дела, писали книги, составляли судебные документы."}
+      ]
+    },
+    {
+      "id": "hist_1944",
+      "title": "Освобождение Беларуси 1944. Операция «Багратион»",
+      "type": "article",
+      "author": "Военно-исторический музей",
+      "period": "1944",
+      "url": "",
+      "description": "История освобождения Беларуси от нацистской оккупации в 1944 году.",
+      "chunks": [
+        {"section": "Начало операции", "text": "Операция «Багратион» началась 23 июня 1944 года. Советские войска нанесли сокрушительный удар по groupe армий «Центр» на территории Беларуси."},
+        {"section": "Освобождение Минска", "text": "Минск был освобождён 3 июля 1944 года в результате успешного наступления 1-го Белорусского фронта и 3-го Белорусского фронта."},
+        {"section": "Результат операции", "text": "В результате операции «Багратион» нацистские войска были выбиты с территории Белорусской ССР. Началось послевоенное восстановление республики."}
+      ]
+    },
+    {
+      "id": "hist_1991",
+      "title": "Независимость Республики Беларусь 1991",
+      "type": "article",
+      "author": "Правовой институт",
+      "period": "1991",
+      "url": "",
+      "description": "Декларация о суверенитете и независимости Беларуси 1991 года.",
+      "chunks": [
+        {"section": "25 августа 1991", "text": "Верховный Совет БССР принял Декларацию о государственном суверенитете Республики Беларусь, объявив страну независимым государством."},
+        {"section": "Беловежские соглашения", "text": "8—10 декабря 1991 года в Беловежской пуще подписано соглашение о создании Содружества Независимых Государств (СНГ) и прекращении существования СССР."},
+        {"section": "День независимости", "text": "3 июля отмечается День независимости Республики Беларуси в честь дня освобождения Минска от нацистских оккупантов в 1944 году."}
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "skorina",
+      "name": "Франциск Скорина",
+      "role": "Первопечатник и гуманист",
+      "era": "ок. 1486 — 1551",
+      "emoji": "📖",
+      "color": "#c5891d",
+      "bio": "Белорусский первопечатник, переводчик, издатель, мыслитель Эпохи Возрождения.",
+      "source_ids": ["textbook_by", "hist_by", "hist_polotsk", "hist_vkl", "hist_1944", "hist_1991"],
+      "topics": ["Скорина", "печатание", "книга", "Прага", "Вильна", "гуманизм"],
+      "suggested": ["Кто такой Франциск Скорина?", "Сколько лет он прожил?", "Чем он занимался?", "Где он родился?", "В каком веке жил?", "Что он напечатал в Праге?", "Где он работал после Праги?", "Какие источники об этом есть?"],
+      "birth_year": 1486,
+      "death_year": 1551,
+      "voice": {"open": "Отвечаю печатным словом — сначала страница, потом суждение.", "close": "Проверьте мои слова по приведённым листам. Я не прибавил ни строки.", "uncertain": "В моей типографии такой книги нет — значит, и ответа нет."},
+      "queries": {"identity": "Франциск Скорина белорусский первопечатник гуманист переводчик издатель Полоцк", "activity": "Скорина напечатал книги Прага Вильна переводил Библия Псалтырь Апостол", "place": "Скорина родился Полоцк работал Прага Вильна", "age": "Скорина родился умер годы жизни 1486 1551", "era": "Скорина XVI век эпоха Возрождения Полоцк"}
+    },
+    {
+      "id": "vytautas",
+      "name": "Витовт (Витаут)",
+      "role": "Великий князь Литовский",
+      "era": "ок. 1350 — 1430",
+      "emoji": "♜",
+      "color": "#3b6e8f",
+      "bio": "Правитель Великого княжества Литовского, при котором государство достигло расцвета.",
+      "source_ids": ["textbook_by", "hist_by", "hist_polotsk", "hist_vkl", "hist_1944", "hist_1991"],
+      "topics": ["Витовт", "ВКЛ", "Грюнвальд", "1410", "князь"],
+      "suggested": ["Кто такой Витовт?", "Сколько лет он прожил?", "Чем он занимался?", "Где правил?", "В каком веке жил?", "Что известно о Грюнвальдской битве?", "Сравни Витовта и Скорину", "Какие источники есть?"],
+      "birth_year": 1350,
+      "death_year": 1430,
+      "voice": {"open": "Выслушай ответ правителя — но помни: я опираюсь лишь на записанное.", "close": "Слово князя проверено источником. Большего я не скажу.", "uncertain": "Этого в моей грамоте не записано — ответа не будет."},
+      "queries": {"identity": "Витовт Великий князь Литовский правитель ВКЛ", "activity": "Витовт правил государством война Грюнвальдская битва 1410 войско", "place": "Витовт Великое княжество Литовское Вильна Тракай", "age": "Витовт родился умер годы жизни 1350 1430", "era": "Витовт XIV XV века эпоха"}
+    },
+    {
+      "id": "masherov",
+      "name": "Пётр Машеров",
+      "role": "Партизан и государственный деятель",
+      "era": "1918 — 1980",
+      "emoji": "🧭",
+      "color": "#4a7c59",
+      "bio": "Командир партизанского отряда, первый секретарь ЦК КПБ.",
+      "source_ids": ["textbook_by", "hist_by", "hist_polotsk", "hist_vkl", "hist_1944", "hist_1991"],
+      "topics": ["Машеров", "партизаны", "война", "1944", "Белоруссия"],
+      "suggested": ["Кто такой Пётр Машеров?", "Сколько лет он прожил?", "Чем он занимался?", "Где воевал?", "В каком веке жил?", "Как было освобождение Беларуси 1944?", "Какие источники есть?"],
+      "birth_year": 1918,
+      "death_year": 1980,
+      "voice": {"open": "Привык проверять каждое слово — в разведке и в архиве одинаково.", "close": "Данные сверены. Я добавлю только то, что есть в документах.", "uncertain": "В доступных документах таких сведений нет — выдумывать не стану."},
+      "queries": {"identity": "Пётр Машеров партизан государственный деятель Белоруссия", "activity": "Машеров партизанское движение отряд командир война 1941 1944", "place": "Машеров Белоруссия партизанский отряд лес", "age": "Машеров родился умер годы жизни 1918 1980", "era": "Машеров XX век война эпоха"}
+    },
+    {
+      "id": "kupala",
+      "name": "Янка Купала",
+      "role": "Поэт и драматург",
+      "era": "1882 — 1942",
+      "emoji": "✒️",
+      "color": "#9c5a8c",
+      "bio": "Классик белорусской литературы, поэт и драматург.",
+      "source_ids": ["textbook_by", "hist_by", "hist_polotsk", "hist_vkl", "hist_1944", "hist_1991"],
+      "topics": ["Купала", "поэзия", "литература", "язык", "поэт"],
+      "suggested": ["Кто такой Янка Купала?", "Сколько лет он прожил?", "Чем он занимался?", "Где жил?", "В каком веке жил?", "Что он писал?", "Какие источники есть?"],
+      "birth_year": 1882,
+      "death_year": 1942,
+      "voice": {"open": "Я ищу слово точное — и не позволю ему стать вымыслом.", "close": "Этот ответ звучит как строка из источника, а не из моей фантазии.", "uncertain": "Строки нет в тетради — значит, ответа нет."},
+      "queries": {"identity": "Янка Купала белорусский поэт драматург литература", "activity": "Купала писал стихи пьесы литература белорусский язык", "place": "Купала Белоруссия Минск деревня", "age": "Купала родился умер годы жизни 1882 1942", "era": "Купала XX век эпоха"}
+    },
+    {
+      "id": "archivist",
+      "name": "Архивариус",
+      "role": "Нейтральный проводник по источникам",
+      "era": "голос самой базы знаний",
+      "emoji": "🗂️",
+      "color": "#7a8288",
+      "bio": "Сопоставляет фрагменты разных источников без личной оценки.",
+      "source_ids": ["textbook_by", "hist_by", "hist_polotsk", "hist_vkl", "hist_1944", "hist_1991"],
+      "topics": ["история Беларуси", "ВКЛ", "война", "литература", "независимость"],
+      "suggested": ["Сравни источники по ВКЛ.", "Какие даты есть в базе?", "Есть ли сведения о Брестской унии?", "Что ты умеешь?"],
+      "voice": {"open": "Я не персонаж эпохи — я голос самой базы знаний. Вот что в них написано:", "close": "Ответ составлен только из процитированных фрагментов.", "uncertain": "В текущей базе знаний ответа нет."},
+      "queries": {}
+    }
+  ],
+  "scenarios": [
+    {"id": "lublin", "title": "Люблинская уния, 1569", "era": "XVI в.", "icon": "⚖️", "color": "#c5891d", "description": "1569 год: подписать унию с Польшей или сохранить самостоятельность ВКЛ?", "query": "Люблинская уния 1569 объединение ВКЛ и Польши", "source_ids": ["textbook_by", "hist_by", "hist_polotsk", "hist_vkl", "hist_1944", "hist_1991"], "choices": [
+      {"id": "sign", "label": "Подписать унию и объединить государства", "historical": true, "comment": "Такой исход зафиксирован в источниках: ВКЛ вошел в Rzeczpospolitą.", "query": "Люблинская уния 1569 подписана"},
+      {"id": "refuse", "label": "Отклонить унию и сохранить самостоятельность", "historical": false, "comment": "Гипотетическая развилка: источники описывают иной исход.", "query": "противники Люблинской унии 1569 ВКЛ"}
+    ]},
+    {"id": "grunwald", "title": "Грюнвальд, 1410", "era": "XV в.", "icon": "⚔️", "color": "#3b6e8f", "description": "1410 год: выступить с союзниками против Тевтонского ордена или остаться в стороне?", "query": "Грюнвальдская битва 1410 войска ВКЛ", "source_ids": ["textbook_by", "hist_by", "hist_polotsk", "hist_vkl", "hist_1944", "hist_1991"], "choices": [
+      {"id": "join", "label": "Выступить вместе с союзниками", "historical": true, "comment": "Участие войск ВКЛ в сражении подтверждено источниками.", "query": "Грюнвальдская битва 1410 Витовт ВКЛ"},
+      {"id": "hold", "label": "Остаться в крепости и не участвовать", "historical": false, "comment": "Гипотетическая развилка: источники описывают иное решение.", "query": "Витовт 1410 позиция перед битвой"}
+    ]},
+    {"id": "partizany", "title": "Лес или город, 1941", "era": "1941—1944", "icon": "🧭", "color": "#4a7c59", "description": "1941 год: уйти в лес к партизанам или остаться на оккупированной территории?", "query": "партизанское движение Беларусь 1941 1944", "source_ids": ["textbook_by", "hist_by", "hist_polotsk", "hist_vkl", "hist_1944", "hist_1991"], "choices": [
+      {"id": "forest", "label": "Уйти в лес к партизанам", "historical": true, "comment": "Массовое партизанское движение подтверждено источниками.", "query": "партизанские отряды Беларусь 1941 1942"},
+      {"id": "stay", "label": "Остаться на оккупированной территории", "historical": false, "comment": "Гипотетическая развилка: источники описывают иной путь.", "query": "оккупация Беларусь 1941 режим"}
+    ]},
+    {"id": "bagration", "title": "Освобождение, 1944", "era": "1944", "icon": "🚩", "color": "#c0392b", "description": "Лето 1944: перейти в наступление или перейти к обороне?", "query": "Белорусская операция 1944 освобождение Минска", "source_ids": ["textbook_by", "hist_by", "hist_polotsk", "hist_vkl", "hist_1944", "hist_1991"], "choices": [
+      {"id": "advance", "label": "Перейти в наступление и освобождать земли", "historical": true, "comment": "Ход операции «Багратион» описан в источниках.", "query": "Белорусская операция 1944 наступление Минск июль"},
+      {"id": "defend", "label": "Перейти к обороне и ждать исхода", "historical": false, "comment": "Гипотетическая развилка: источники описывают иное.", "query": "оборона 1944 Беларусь фронт"}
+    ]},
+    {"id": "skorina", "title": "Книга Скорины, 1517", "era": "XVI в.", "icon": "🖨️", "color": "#c5891d", "description": "Прага, 1517: издать книгу на понятном языке или не печатать?", "query": "Франциск Скорина 1517 Прага издание книг", "source_ids": ["textbook_by", "hist_by", "hist_polotsk", "hist_vkl", "hist_1944", "hist_1991"], "choices": [
+      {"id": "print", "label": "Издать книгу для читателя на родном языке", "historical": true, "comment": "Издательская деятельность подтверждена источниками.", "query": "Скорина 1517 Прага книга Библия"},
+      {"id": "silent", "label": "Не печатать книгу", "historical": false, "comment": "Гипотетическая развилка: источники описывают иное.", "query": "Скорина решение не печатать"}
+    ]},
+    {"id": "independence", "title": "Независимость, 1991", "era": "1991", "icon": "🏛️", "color": "#8e44ad", "description": "Август 1991: провозгласить независимость или остаться в СССР?", "query": "независимость Беларусь 1991 декларация", "source_ids": ["textbook_by", "hist_by", "hist_polotsk", "hist_vkl", "hist_1944", "hist_1991"], "choices": [
+      {"id": "declare", "label": "Провозгласить независимость", "historical": true, "comment": "Решение зафиксировано в источниках.", "query": "25 августа 1991 независимость Беларусь декларация"},
+      {"id": "union", "label": "Остаться в составе СССР", "historical": false, "comment": "Гипотетическая развилка: источники описывают иное.", "query": "1991 СССР Беларусь сохранение союза"}
+    ]}
+  ],
+  "timeline": [
+    {"id": "e862", "date": "862", "title": "Первое упоминание Полоцка", "query": "Полоцк 862 первое упоминание", "source_ids": ["textbook_by", "hist_by", "hist_polotsk"]},
+    {"id": "evkl", "date": "XIII в.", "title": "Образование ВКЛ", "query": "Великое княжество Литовское образование XIII век", "source_ids": ["textbook_by", "hist_by", "hist_vkl"]},
+    {"id": "e1410", "date": "1410", "title": "Грюнвальдская битва", "query": "Грюнвальдская битва 1410 ВКЛ", "source_ids": ["textbook_by", "hist_by", "hist_vkl"]},
+    {"id": "e1517", "date": "1517", "title": "Книга Скорины", "query": "Скорина 1517 Прага книга", "source_ids": ["textbook_by", "hist_by", "hist_polotsk"]},
+    {"id": "e1569", "date": "1569", "title": "Люблинская уния", "query": "Люблинская уния 1569 ВКЛ Польша", "source_ids": ["textbook_by", "hist_by", "hist_vkl"]},
+    {"id": "e1941", "date": "1941—1944", "title": "Партизанское движение", "query": "партизанское движение Беларусь 1941 1944", "source_ids": ["textbook_by", "hist_by", "hist_1944"]},
+    {"id": "e1944", "date": "3 июля 1944", "title": "Освобождение Минска", "query": "Минск освобождён 3 июля 1944", "source_ids": ["textbook_by", "hist_by", "hist_1944"]},
+    {"id": "e1991", "date": "1991", "title": "Независимость Беларуси", "query": "независимость Беларусь 1991", "source_ids": ["textbook_by", "hist_by", "hist_1991"]}
+  ]
+};
+
+</script>
+
+<script>
+// ============================================================
+// Живая история: Беларусь — статическая версия (GitHub Pages)
+// Все данные загружаются из встроенного CORPUS_DATA
+// ============================================================
+const state = {
+  corpus: null,
+  sources: [],
+  characters: [],
+  scenarios: [],
+  timeline: [],
+  enabled: new Set(),
+  theme: 'dark',
+  view: 'home',
+  character: null,
+  chatHistory: [],
+  sourceFilter: 'all',
+  sourceQuery: '',
+  busy: false,
+};
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[ch]);
+}
+
+function toast(message) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = message;
+  $('#toastWrap').appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+function loadCorpus() {
+  try {
+    if (typeof CORPUS_DATA === 'undefined') {
+      throw new Error('CORPUS_DATA не найден');
+    }
+    state.corpus = CORPUS_DATA;
+    state.sources = state.corpus.sources || [];
+    state.characters = state.corpus.characters || [];
+    state.scenarios = state.corpus.scenarios || [];
+    state.timeline = state.corpus.timeline || [];
+
+    const ids = state.sources.map(s => s.id);
+    const stored = JSON.parse(localStorage.getItem('hv_enabled') || 'null');
+    state.enabled = new Set(Array.isArray(stored) ? stored.filter(id => ids.includes(id)) : ids);
+
+    buildIndex();
+    applyStats();
+    applySourceCounts();
+    renderCharacters();
+    renderSimulations();
+    renderAnalysisControls();
+    renderSources();
+    setView('home');
+    renderTimeline();
+    toast('База загружена: ' + state.sources.length + ' источников');
+  } catch (err) {
+    toast('Ошибка загрузки базы знаний: ' + err.message);
+    console.error(err);
+  }
+}
+
+const WORD_RE = /[а-яёa-z0-9]{3,}/gi;
+const STOPWORDS = new Set("и в во не на я с со к ко у о об от до для за по из при над под что чтобы как это этот эта этого этой этих он она они его её их мы вы вам вас кто чего чему чем какой какая какие какое каков какова такой такая такие такое когда где куда откуда почему зачем сколько столько был была быть есть будет будут если тогда более менее так также уже еще ещё только очень можно нужно нельзя здесь там сюда туда год года лет век века которые которая который которых источник источники источниках источнику источникам источникового сообщает сообщают рассказывает говорит говорится сведения упоминается упоминается даты дата произошло произойти случилось расскажи объясни покажи уточни а и".split());
+const SUFFIXES = ["иями","ями","ами","ством","ости","иях","ях","ость","ий","ая","ое","ые","ую","юю","ой","ем","ом","им","ых","их","ей","ия","ии","ью","ов","ев","ам","ям","ть"];
+function stem(word) {
+  if (word.length <= 4) return word;
+  for (const suf of SUFFIXES) {
+    if (word.endsWith(suf) && word.length - suf.length >= 3) return word.slice(0, -suf.length);
+  }
+  return word;
+}
+function tokenize(text) { return (text || '').toLowerCase().match(WORD_RE) || []; }
+function contentTerms(text) {
+  const out = [];
+  for (const w of tokenize(text)) {
+    if (STOPWORDS.has(w) || /\d/.test(w)) continue;
+    out.push(stem(w));
+  }
+  return out;
+}
+let INDEX = { docs: [], idf: {}, vectors: [] };
+function buildIndex() {
+  const docs = [];
+  for (const source of state.sources) {
+    for (const chunk of source.chunks || []) {
+      const text = chunk.text || '';
+      const terms = [...contentTerms(text), ...tokenize(text).filter(w => /\d{4}/.test(w))];
+      docs.push({ source_id: source.id, title: source.title, type: source.type, author: source.author || '', period: source.period || '', url: source.url || '', section: chunk.section || '', text, terms, tf: countTerms(terms) });
+    }
+  }
+  const n = Math.max(1, docs.length);
+  const df = {};
+  for (const doc of docs) for (const t of Object.keys(doc.tf)) df[t] = (df[t] || 0) + 1;
+  const idf = {};
+  for (const [t, c] of Object.entries(df)) idf[t] = Math.log(1 + n / (1 + c));
+  const vectors = [];
+  for (const doc of docs) {
+    const vec = {};
+    for (const [t, tf] of Object.entries(doc.tf)) vec[t] = (1 + Math.log(tf)) * (idf[t] || 0);
+    const norm = Math.sqrt(Object.values(vec).reduce((a, b) => a + b * b, 0)) || 1;
+    for (const t of Object.keys(vec)) vec[t] /= norm;
+    vectors.push(vec);
+  }
+  INDEX = { docs, idf, vectors };
+}
+function countTerms(terms) { const tf = {}; for (const t of terms) tf[t] = (tf[t] || 0) + 1; return tf; }
+function cosineScore(qVec, docVec) { let score = 0; for (const [t, w] of Object.entries(qVec)) score += w * (docVec[t] || 0); return score; }
+function retrieve(query, sourceIds, topK = 6) {
+  if (!INDEX.docs.length) return [];
+  const qTerms = contentTerms(query);
+  if (!qTerms.length) {
+    const years = query.match(/\b(1[0-9]{3}|20[0-9]{2})\b/g) || [];
+    if (!years.length) return [];
+    const qVec = {};
+    for (const y of years) qVec[y] = 1;
+    return scoreDocs(qVec, sourceIds, topK);
+  }
+  const qTf = countTerms(qTerms);
+  const qVec = {};
+  for (const [t, tf] of Object.entries(qTf)) qVec[t] = (1 + Math.log(tf)) * (INDEX.idf[t] || 0.5);
+  const qNorm = Math.sqrt(Object.values(qVec).reduce((a, b) => a + b * b, 0)) || 1;
+  for (const t of Object.keys(qVec)) qVec[t] /= qNorm;
+  return scoreDocs(qVec, sourceIds, topK);
+}
+function scoreDocs(qVec, sourceIds, topK) {
+  const allowed = sourceIds ? new Set(sourceIds) : null;
+  const results = [];
+  for (let i = 0; i < INDEX.docs.length; i++) {
+    const doc = INDEX.docs[i];
+    if (allowed && !allowed.has(doc.source_id)) continue;
+    const score = cosineScore(qVec, INDEX.vectors[i]);
+    if (score <= 0.02) continue;
+    results.push({ score, idx: i });
+  }
+  results.sort((a, b) => b.score - a.score);
+  const out = [];
+  for (const { score, idx } of results.slice(0, topK)) {
+    const doc = { ...INDEX.docs[idx] };
+    delete doc.terms; delete doc.tf;
+    doc.score = Math.round(score * 10000) / 10000;
+    out.push(doc);
+  }
+  return out;
+}
+function sentences(text, terms, limit = 3) {
+  const parts = text.split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z«])/);
+  const scored = [];
+  for (const part of parts) {
+    const p = part.trim();
+    if (p.length < 30) continue;
+    const qTerms = new Set(contentTerms(p));
+    const inter = new Set([...qTerms].filter(x => terms.has(x))).size;
+    scored.push({ inter, len: Math.min(p.length, 400), text: p });
+  }
+  scored.sort((a, b) => b.inter - a.inter || a.len - b.len);
+  const chosen = scored.slice(0, limit).map(x => x.text);
+  if (!chosen.length) {
+    const first = parts.map(p => p.trim()).filter(p => p.length > 30).slice(0, 2);
+    return first;
+  }
+  return chosen;
+}
+function quoteFor(doc, query, limit = 3, maxLen = 520) {
+  let text = sentences(doc.text, new Set(contentTerms(query)), limit).join(' ').replace(/\s+/g, ' ').trim();
+  if (text.length > maxLen) text = text.slice(0, maxLen).rsplit(' ', 1)[0] + '…';
+  return text;
+}
+String.prototype.rsplit = function(sep, maxsplit) {
+  const parts = this.split(sep);
+  if (maxsplit <= 0 || parts.length <= maxsplit + 1) return parts;
+  return [parts.slice(0, parts.length - maxsplit).join(sep), ...parts.slice(parts.length - maxsplit)];
+};
+function lifeDateQuote(doc, character, fallbackQuery) {
+  const years = [String(character.birth_year || ''), String(character.death_year || '')].filter(y => y && y !== 'None');
+  const parts = doc.text.split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z«])/);
+  let best = null;
+  for (const part of parts) {
+    const p = part.trim();
+    if (p.length < 30) continue;
+    const hits = years.filter(y => p.includes(y)).length;
+    if (hits && /род|умер|жил|год|жизн|век/i.test(p)) {
+      const score = hits * 10 + contentTerms(p).length;
+      if (!best || score > best[0]) best = [score, p];
+    }
+  }
+  if (best) {
+    const text = best[1].replace(/\s+/g, ' ').trim();
+    return text.length > 480 ? text.slice(0, 480).rsplit(' ', 1)[0] + '…' : text;
+  }
+  return quoteFor(doc, fallbackQuery, 2, 480);
+}
+
+const INTENT_PATTERNS = [
+  ['place', /(где родил|откуда|где жил|место рождения|какой город|где работал|в каком городе)/i],
+  ['age', /(сколько лет|возраст|род\.|дата рождения|даты жизни|умер|в каком году родил|сколько лет было|годы жизни)/i],
+  ['identity', /(кто (он|она|такой|это)|кем был|кем являл|биограф|расскажи (о|про)|что за (человек|личность)|личность|личном)/i],
+  ['activity', /(чем (он|она) (занимал|занимался)|что делал|деятельност|вклад|роль|работал|трудил|печат|управлял|писал|воевал|сражал|участвовал|изобрет|занимал)/i],
+  ['era', /(в каком веке|когда жил|в какую эпоху|какая эпоха|какое время|когда\b|в каком году это было)/i],
+  ['compare', /(сравни|отлич|разниц|похож|кто раньше|чем отлича|в чем разница)/i],
+  ['sources', /(какие источник|сколько источник|откуда информац|на чем основан|по какому источник|список источников|откуда ты знаешь)/i],
+  ['help', /(что ты умеешь|о чем спросить|помощь|подскажи|какие вопросы|что можно спросить|как с тобой общаться)/i],
+];
+function detectIntent(question) {
+  const text = question.toLowerCase();
+  for (const [intent, pattern] of INTENT_PATTERNS) if (pattern.test(text)) return intent;
+  return 'general';
+}
+function resolveSubject(question, history) {
+  const text = question.trim();
+  if (!history || !history.length) return text;
+  const prev = String(history[history.length - 1].question || '');
+  const short = /^(а\s*)?(и\s*)?(когда|где|чем|сколько|а что|почему|а кто|кем|где)\b[\s\?\!]*$/i.test(text) || /^а\s/i.test(text);
+  if (short) {
+    for (const character of state.characters) {
+      const cwords = character.name.match(/[А-Яа-яЁё]{4,}/g) || [];
+      const prevLow = prev.toLowerCase();
+      if (cwords.some(w => prevLow.includes(w.toLowerCase())) || prevLow.includes(character.id)) {
+        const cleaned = text.replace(/^(а|и)\s+/i, '').trim();
+        return (cleaned || prev).trim();
+      }
+    }
+  }
+  return text;
+}
+const FOLLOWUPS = {
+  age: ["Чем он занимался?", "Где он жил?", "В каком веке это было?"],
+  identity: ["Сколько лет он прожил?", "Чем занимался?", "Где родился?"],
+  activity: ["Где он это делал?", "Сколько лет он прожил?", "В каком веке это было?"],
+  place: ["Чем он занимался в этом месте?", "Сколько лет он прожил?", "Какие даты связаны с городом?"],
+  era: ["Кто ещё жил в эту эпоху?", "Какие события тогда произошли?", "Сколько лет он прожил?"],
+  sources: ["Прочитай источник целиком", "Сравни два источника", "Что ещё есть в базе?"],
+  compare: ["Сколько лет каждому из них?", "Чем они занимались?", "Какие источники подтверждают?"],
+  general: ["Кто он такой?", "Сколько лет он прожил?", "Чем занимался?"]
+};
+function evidencePayload(docs) {
+  const out = [];
+  for (let i = 0; i < docs.length; i++) {
+    const doc = docs[i];
+    const source = state.sources.find(s => s.id === doc.source_id) || {};
+    const url = doc.url || source.url || '';
+    out.push({ n: i + 1, source_id: doc.source_id, title: source.title || doc.title, section: doc.section || '', author: source.author || '', period: source.period || '', text: doc.text.slice(0, 1100), url, has_link: /^https?:\/\//i.test(url), domain: /^https?:\/\//i.test(url) ? new URL(url).hostname : '', score: doc.score });
+  }
+  return out;
+}
+function noEvidenceAnswer(character, intent = 'general') {
+  const voice = character.voice || {};
+  return { status: 'no_evidence', mode: 'local', intent, text: (voice.uncertain || 'Сверимся с базой знаний — и честно скажу: я не нашёл ответа.') + '\n\nВ загруженной базе знаний нет фрагментов, которые подтверждали бы ответ на этот вопрос. Я не добавляю ничего «от себя»: попробуйте переформулировать вопрос или подключите другие источники в разделе «Источники».', evidence: [], confidence: 0, suggestions: (character.suggested || []).slice(0, 3), followups: FOLLOWUPS[intent] || FOLLOWUPS.general };
+}
+function buildIntentAnswer(character, question, intent, docs, quoteQuery) {
+  if (!docs.length) return noEvidenceAnswer(character, intent);
+  const voice = character.voice || {};
+  const lines = [voice.open || 'Отвечаю по источникам, которые передо мной.'];
+  let card = null, links = [], comparison = null;
+  const quotes = [];
+  for (let i = 0; i < docs.slice(0, 4).length; i++) {
+    const d = docs[i];
+    const text = intent === 'age' ? lifeDateQuote(d, character, quoteQuery) : quoteFor(d, quoteQuery, 2, 480);
+    quotes.push({ n: i + 1, text, title: d.title });
+  }
+  if (intent === 'age') {
+    const born = character.birth_year, died = character.death_year;
+    const facts = [];
+    if (born && died) {
+      facts.push({ label: 'Годы жизни', value: character.era || `${born} — ${died}` });
+      facts.push({ label: 'Продолжительность', value: `около ${died - born} лет (разница дат источника)` });
+    }
+    const years = question.match(/\b(1[0-9]{3}|20[0-9]{2})\b/g) || [];
+    if (years.length && born && died && 1000 < parseInt(years[0]) && parseInt(years[0]) <= died) {
+      facts.push({ label: `Возраст в ${years[0]} г.`, value: `около ${parseInt(years[0]) - born} лет (по датам источника)` });
+    }
+    card = { title: 'Даты и возраст', facts };
+    lines.push('Сначала даты, которые приводит источник, затем — сами слова текста.');
+  } else if (intent === 'identity') {
+    card = { title: `${character.name} — краткая справка`, facts: [{ label: 'Кем был', value: character.role || '' }, { label: 'Эпоха', value: character.era || '' }, { label: 'Источников в области поиска', value: (character.source_ids || []).length }] };
+    lines.push(`Вот как ${character.name} представлен в базе знаний:`);
+  } else if (intent === 'activity') {
+    card = { title: 'Деятельность', facts: [{ label: 'Роль', value: character.role || '' }, { label: 'Основные темы', value: (character.topics || []).slice(0, 4).join(', ') }] };
+    lines.push('Что именно он делал — по словам самих текстов:');
+  } else if (intent === 'place') {
+    card = { title: 'Места и география', facts: [{ label: 'Связанная территория', value: character.bio || '' }] };
+    lines.push('Места, которые встречаются в найденных фрагментах:');
+  } else if (intent === 'era') {
+    card = { title: 'Эпоха', facts: [{ label: 'Период', value: character.era || '' }] };
+    lines.push('К какому времени относится этот человек и эти события:');
+  } else if (intent === 'compare') {
+    const mentioned = state.characters.filter(c => c.name.toLowerCase().includes(question.toLowerCase()));
+    comparison = [];
+    for (const other of mentioned.slice(0, 3)) {
+      const q = (other.queries && other.queries.identity) || other.name;
+      const otherDocs = retrieve(q, other.source_ids || [], 2);
+      comparison.push({ name: other.name, years: `${other.birth_year || '—'} — ${other.death_year || '—'}`, quote: otherDocs.length ? quoteFor(otherDocs[0], other.name, 1, 330) : 'Сведений нет.', source: otherDocs.length ? otherDocs[0].title : '—' });
+    }
+    lines.push('Сравнение строится только по тем фрагментам, где эти люди упоминаются:');
+    for (const item of comparison) lines.push(`• ${item.name} (${item.years}) — «${item.quote}» — ${item.source}.`);
+  }
+  for (const quote of quotes) lines.push(`[${quote.n}] «${quote.text}» — ${quote.title}.`);
+  lines.push(voice.close || 'Проверьте приведённые цитаты — я опираюсь только на них.');
+  const top = docs[0].score;
+  return { status: top >= 0.1 ? 'confirmed' : 'partial', mode: 'local', intent, text: lines.join('\n\n'), card, links, comparison, evidence: evidencePayload(docs), confidence: Math.min(98, 38 + top * 300 + Math.min(docs.length, 4) * 5), suggestions: [], followups: FOLLOWUPS[intent] || FOLLOWUPS.general };
+}
+function sourcesAnswer(character) {
+  const ids = character.source_ids || [];
+  const items = [];
+  for (const sid of ids) {
+    const source = state.sources.find(s => s.id === sid);
+    if (!source) continue;
+    items.push({ title: source.title, type: source.type, author: source.author || '', period: source.period || '', url: source.url || '', has_link: /^https?:\/\//i.test(source.url || '') });
+  }
+  const lines = [(character.voice && character.voice.open) || 'Отвечаю по источникам.', `У этого персонажа ${items.length} источников в области поиска. Ниже — каждый из них:`];
+  for (let i = 0; i < items.length; i++) lines.push(`${i + 1}. ${items[i].title} — ${items[i].author}, ${items[i].period}.`);
+  lines.push((character.voice && character.voice.close) || 'Проверьте приведённые цитаты.');
+  return { status: 'confirmed', mode: 'local', intent: 'sources', text: lines.join('\n\n'), card: { title: 'Источники персонажа', facts: [] }, source_links: items, evidence: [], confidence: 100, suggestions: [], followups: FOLLOWUPS.sources };
+}
+function helpAnswer(character) {
+  const examples = ["Кто он такой и чем занимался?", "Сколько лет он прожил?", "В каком веке это было?", "Где это происходило?", "Сравни Скорину и Витовта", "Какие источники ты используешь?"];
+  return { status: 'confirmed', mode: 'local', intent: 'help', text: ((character.voice && character.voice.open) || 'Слушаю.') + '\n\nЯ веду рассказ только по текстам в базе. Спросите, например:\n• ' + examples.join('\n• ') + '\n\nМожно задавать уточнения: «а когда?», «а где?», «а чем занимался?» — я сохраню предыдущую тему.', evidence: [], confidence: 100, suggestions: examples.slice(0, 4), followups: FOLLOWUPS.general };
+}
+
+function applyStats() {
+  const s = { sources: state.sources.length, fragments: state.sources.reduce((a, s) => a + (s.chunks || []).length, 0), characters: state.characters.length, events: state.timeline.length };
+  $('#statsRow').innerHTML = [
+    ['📚', s.sources, 'источников в базе'],
+    ['📄', s.fragments, 'цитируемых фрагментов'],
+    ['🎭', s.characters, 'исторических персонажей'],
+    ['🕰️', s.events, 'событий в хронологии']
+  ].map(([icon, value, label]) => `<div class="stat lift"><div class="stat-icon">${icon}</div><div><div class="stat-value">${value}</div><div class="stat-label">${label}</div></div></div>`).join('');
+}
+function applySourceCounts() {
+  const text = `${state.enabled.size} из ${state.sources.length} источников включено`;
+  $('#topSourceCount').textContent = text;
+  $('#sidebarCount').textContent = text;
+  $('#sourcesMeta').textContent = `${state.sources.length} текстов · ${state.sources.reduce((a, s) => a + (s.chunks || []).length, 0)} фрагментов`;
+}
+function setView(name) {
+  state.view = name;
+  $$('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === name));
+  $$('.view').forEach(view => view.classList.toggle('active', view.id === 'view-' + name));
+  const titles = {
+    home: ['Главная', 'История Беларуси, рассказанная её источниками'],
+    chat: ['Диалог с эпохой', 'Персонажи отвечают только по загруженным текстам'],
+    simulations: ['Симуляции', 'Исторические развилки и сверка с источниками'],
+    sources: ['Источники', 'База текстов: читать, искать, подключать'],
+    analysis: ['Анализ источников', 'Частоты, темы и хронология упоминаний'],
+    timeline: ['Хронология', 'Даты и события из базы знаний'],
+    about: ['О проекте', 'Архитектура, принципы и запуск']
+  };
+  const [title, subtitle] = titles[name] || ['', ''];
+  $('#viewTitle').textContent = title;
+  $('#viewSubtitle').textContent = subtitle;
+  $('#sidebar').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (name === 'timeline') renderTimeline();
+  requestAnimationFrame(setupReveal);
+}
+function currentCharacter() { return state.characters.find(c => c.id === state.character) || state.characters[0]; }
+function renderCharacters() {
+  const chars = state.characters;
+  state.character = chars[0].id;
+  $('#characterStrip').innerHTML = chars.map(c => `
+    <button class="char-card ${c.id === state.character ? 'active' : ''}" data-char="${c.id}" style="--accent:${esc(c.color)}">
+      <div class="char-top"><div class="char-avatar">${esc(c.emoji)}</div><div><strong>${esc(c.name)}</strong><small>${esc(c.role)}</small></div></div>
+      <div class="char-era">${esc(c.era)}</div>
+    </button>`).join('');
+  renderCharacterPanel();
+  renderSuggestions(chars[0].suggested);
+}
+function renderCharacterPanel() {
+  const c = currentCharacter();
+  $('#chatHead').innerHTML = `<div class="head-avatar" style="background:color-mix(in srgb, ${esc(c.color)} 18%, transparent);border:1px solid color-mix(in srgb, ${esc(c.color)} 40%, transparent)">${esc(c.emoji)}</div><div><strong>${esc(c.name)}</strong><small>${esc(c.role)} · ${esc(c.era)}</small></div>`;
+  $('#characterCard').innerHTML = `<h4>${esc(c.name)}</h4><p>${esc(c.bio)}</p><div class="source-meta"><span>${(c.source_ids || []).length} источников в области поиска</span></div>`;
+  const titles = (c.source_ids || []).map(id => { const s = state.sources.find(x => x.id === id); return s ? s.title : id; });
+  const scopeEl = $('#scopeText');
+  if (scopeEl) scopeEl.textContent = titles.join(' · ');
+}
+function renderSuggestions(items) {
+  $('#suggested').innerHTML = (items || []).map(q => `<button class="suggest-chip" data-question="${esc(q)}">${esc(q)}</button>`).join('');
+}
+function selectCharacter(id) {
+  state.character = id;
+  $$('.char-card').forEach(btn => btn.classList.toggle('active', btn.dataset.char === id));
+  renderCharacterPanel();
+  const c = currentCharacter();
+  $('#messages').innerHTML = `<div class="message message-bot"><div class="bubble">${esc(c.voice.open)} Я отвечаю только по тем текстам, что есть в моей базе источников.</div></div>`;
+  renderSuggestions(c.suggested);
+}
+function appendMessage(html, isUser = false) {
+  const wrap = document.createElement('div');
+  wrap.className = 'message ' + (isUser ? 'message-user' : 'message-bot');
+  wrap.innerHTML = html;
+  $('#messages').appendChild(wrap);
+  setTimeout(() => { $('#messages').scrollTop = $('#messages').scrollHeight; }, 20);
+  return wrap;
+}
+function sourceLink(item) {
+  if (!item.has_link || !item.url) return '';
+  return `<a href="${esc(item.url)}" target="_blank" rel="noopener">Оригинал ↗</a>`;
+}
+function renderAnswer(answer) {
+  const card = answer.card && answer.card.facts && answer.card.facts.length ? `<div class="fact-card"><h5>${esc(answer.card.title)}</h5>${answer.card.facts.map(f => `<div class="fact-row"><span>${esc(f.label)}</span><b>${esc(f.value)}</b></div>`).join('')}</div>` : '';
+  const compare = answer.comparison && answer.comparison.length ? `<div class="compare-grid">${answer.comparison.map(c => `<div class="compare-item"><b>${esc(c.name)}</b><small>${esc(c.years)}</small><p>«${esc(c.quote)}» — ${esc(c.source)}</p></div>`).join('')}</div>` : '';
+  const links = answer.source_links && answer.source_links.length ? `<div class="link-list">${answer.source_links.map((item, i) => `<div class="link-row"><b>${i + 1}.</b><span title="${esc(item.title)}">${esc(item.title)}</span>${sourceLink(item)}<button class="link-btn lift" data-open-source="${esc(item.source_id)}">Читать</button></div>`).join('')}</div>` : '';
+  const evidenceHtml = (answer.evidence || []).map(ev => `<details class="ev-item lift"><summary class="ev-summary"><span><b>[${ev.n}]</b> ${esc(ev.title)} · ${esc(ev.section || 'без раздела')}</span><span>▾</span></summary><div class="ev-body"><div class="ev-meta">${esc(ev.author)} · ${esc(ev.period)}</div>${esc(ev.text)}<div class="ev-links"><button class="lift" data-open-source="${esc(ev.source_id)}">Читать в приложении</button>${sourceLink(ev)}</div>${ev.has_link ? `<span class="source-url">${esc(ev.url)}</span>` : ''}</div></details>`).join('');
+  const statusText = answer.status === 'no_evidence' ? 'Ответа в источниках нет' : answer.status === 'partial' ? 'Частичное подтверждение' : 'Подтверждено источниками';
+  const html = `${card}${compare}${links}<div class="bubble">${esc(answer.text)}</div>${evidenceHtml ? `<div class="evidence">${evidenceHtml}</div>` : ''}<div class="msg-meta">${statusText} · достоверность ${answer.confidence ?? 0}% · режим: локальный поиск</div>`;
+  appendMessage(html);
+  const next = (answer.followups && answer.followups.length) ? answer.followups : (answer.suggestions && answer.suggestions.length ? answer.suggestions : currentCharacter().suggested);
+  renderSuggestions(next);
+}
+async function askQuestion(question) {
+  if (state.busy || !question.trim()) return;
+  state.busy = true;
+  $('#sendBtn').disabled = true;
+  appendMessage(`<div class="bubble">${esc(question)}</div>`, true);
+  $('#chatInput').value = '';
+  const history = state.chatHistory.slice(-3);
+  state.chatHistory.push({ question });
+  if (state.chatHistory.length > 6) state.chatHistory.shift();
+  const typing = appendMessage('<div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div>');
+  try {
+    const resolved = resolveSubject(question, history);
+    const intent = detectIntent(resolved);
+    let answer, evidence = [];
+    if (intent === 'help') {
+      answer = helpAnswer(currentCharacter());
+    } else if (intent === 'sources') {
+      answer = sourcesAnswer(currentCharacter());
+    } else {
+      const character = currentCharacter();
+      const queries = character.queries || {};
+      let quoteQuery;
+      if (intent === 'age' || intent === 'identity' || intent === 'activity' || intent === 'place' || intent === 'era') {
+        quoteQuery = queries[intent] || character.name || question;
+      } else if (intent === 'compare') {
+        const mentioned = state.characters.filter(c => c.name.toLowerCase().includes(resolved.toLowerCase()));
+        quoteQuery = mentioned.slice(0, 3).map(c => c.name).join(' ') || (queries.identity || question);
+      } else {
+        const years = resolved.match(/\b(1[0-9]{3}|20[0-9]{2})\b/g) || [];
+        quoteQuery = contentTerms(resolved).length ? resolved : years.join(' ');
+      }
+      evidence = retrieve(quoteQuery, [...state.enabled], 5);
+      if (intent === 'general') {
+        const qTerms = new Set(contentTerms(resolved));
+        const years = resolved.match(/\b(1[0-9]{3}|20[0-9]{2})\b/g) || [];
+        if (evidence.length) {
+          const bestCoverage = qTerms.length ? Math.max(...evidence.slice(0, 3).map(d => { const docTerms = new Set(contentTerms(d.text)); return qTerms.size ? [...qTerms].filter(t => docTerms.has(t)).length / qTerms.size : 1; })) : 1;
+          const joined = evidence.slice(0, 3).map(d => d.text).join(' ');
+          if ((qTerms.length && bestCoverage < 0.6) || (years.length && !years.some(y => joined.includes(y))) || (qTerms.length && evidence[0].score < 0.05)) evidence = [];
+        }
+      }
+      answer = buildIntentAnswer(character, resolved, intent, evidence, quoteQuery);
+    }
+    typing.remove();
+    renderAnswer(answer);
+  } catch (err) {
+    typing.remove();
+    appendMessage(`<div class="bubble">Ошибка запроса: ${esc(err.message)}</div>`);
+  } finally {
+    state.busy = false;
+    $('#sendBtn').disabled = false;
+    $('#chatInput').focus();
+  }
+}
+// ============================================================
+// СИМУЛЯЦИИ — 4 формата
+// ============================================================
+const SIM_FORMATS = [
+  { id: 'decision', icon: '🤔', name: 'Принятие решений', desc: 'Что бы сделали вы?' },
+  { id: 'timemachine', icon: '⏳', name: 'Машина времени', desc: 'Сравнение эпох' },
+  { id: 'craft', icon: '🛠️', name: 'Реконструкция', desc: 'Потрогать историю' },
+  { id: 'tactical', icon: '🗺️', name: 'Тактическая карта', desc: 'Маневры и позиции' },
+];
+
+const SIM_DATA = {
+  decision: [
+    { id: 'd_krev', place: 'Кревский замок', era: 'XVII в.', icon: '🏰', color: '#c5891d',
+      situation: 'Вы — староста осаждённого замка. Припасы на исходе, враг предлагает сдаться. Что вы сделаете?',
+      query: 'Кревский замок осада XVII век Великое княжество Литовское',
+      source_ids: ['textbook_by','hist_by','hist_vkl'],
+      choices: [
+        { id: 'a', label: 'Сдаться, чтобы сохранить людей', historical: false, query: 'Кревский замок сдача осада' },
+        { id: 'b', label: 'Держаться до подхода помощи', historical: true, query: 'Кревский замок оборона осада ВКЛ' },
+        { id: 'c', label: 'Пойти на переговоры', historical: false, query: 'Кревский замок переговоры осада' }
+      ] },
+    { id: 'd_polotsk', place: 'Полоцк', era: 'XVI в.', icon: '🏛️', color: '#7fb3d5',
+      situation: 'Вы — городской голова Полоцка. Приходит весть о новой унии. Как поступить городу?',
+      query: 'Полоцк XVI век уния Великое княжество Литовское',
+      source_ids: ['textbook_by','hist_by','hist_polotsk'],
+      choices: [
+        { id: 'a', label: 'Поддержать объединение', historical: true, query: 'Полоцк уния 1569 объединение' },
+        { id: 'b', label: 'Сохранить独立city', historical: false, query: 'Полоцк самостоятельность уния' }
+      ] }
+  ],
+  timemachine: [
+    { id: 't_minsk', place: 'Минск', icon: '🏙️', color: '#8fbc8f',
+      query: 'Минск история город XIV XX век',
+      source_ids: ['textbook_by','hist_by'],
+      eras: [
+        { year: 'XIV в.', text: 'Минск входил в состав Великого княжества Литовского. Город был деревянным, с ратушей и торговой площадью.' },
+        { year: '1793', text: 'Минск перешёл к Российской империи после разделов Rzeczpospolitej.' },
+        { year: '1944', text: 'Минск освобождён 3 июля 1944 года. Город был почти полностью разрушен во время войны.' },
+        { year: '2026', text: 'Сегодня Минск — столица Республики Беларусь, крупный индустриальный и культурный центр.' }
+      ] }
+  ],
+  craft: [
+    { id: 'c_print', title: 'Типография Скорины', icon: '🖨️', color: '#d9a441',
+      query: 'Скорина печатание книга Прага 1517 Библия',
+      source_ids: ['textbook_by','hist_by'],
+      steps: ['Собрать печатный пресс', 'Нанести краску на набор', 'Прижать бумагу', 'Снять оттиск страницы'],
+      fact: 'В 1517 году Скорина напечатал в Праге «Псалтырь» — первую печатную книгу на языке, близком к белорусскому.' }
+  ],
+  tactical: [
+    { id: 'x_grunwald', title: 'Грюнвальдская битва', icon: '⚔️', color: '#3b6e8f',
+      query: 'Грюнвальдская битва 1410 войска ВКЛ Витовт',
+      source_ids: ['textbook_by','hist_by','hist_vkl'],
+      points: [
+        { id: 'p1', name: 'Позиция Витовта', text: 'Войска Великого княжества Литовского под руководством Витовта составляли значительную часть союзной армии.' },
+        { id: 'p2', name: 'Союзные войска', text: 'Королевство Польши под руководством Владислава Ягойлло сражалось вместе с ВКЛ против Тевтонского ордена.' },
+        { id: 'p3', name: 'Итог сражения', text: '15 июля 1410 года Тевтонский Орден был разгромлен. Участие белорусских земель подтверждено летописями.' }
+      ] }
+  ]
+};
+
+function renderSimulations() {
+  const formats = SIM_FORMATS.map(f => `
+    <div class="sim-format-head"><span>${f.icon}</span><div><b>${f.name}</b><small>${f.desc}</small></div></div>`).join('');
+  let cards = '';
+  for (const [fmt, items] of Object.entries(SIM_DATA)) {
+    for (const it of items) {
+      cards += `<button class="sim-card lift" data-simfmt="${fmt}" data-simid="${esc(it.id)}" style="--accent:${esc(it.color || '#d9a441')}">
+        <div class="sim-icon floatCard">${esc(it.icon)}</div>
+        <div class="sim-year">${esc(it.era || it.place || '')}</div>
+        <h4>${esc(it.title || it.place)}</h4>
+        <p>${esc(it.situation || it.fact || 'Интерактивная реконструкция эпохи')}</p>
+      </button>`;
+    }
+  }
+  $('#simGrid').innerHTML = `<div class="sim-formats-bar">${formats}</div>${cards}`;
+}
+
+function openSimulation(fmt, id) {
+  state.currentSim = id;
+  state.currentSimFmt = fmt;
+  const box = $('#simDetail');
+  if (fmt === 'decision') {
+    const s = SIM_DATA.decision.find(x => x.id === id);
+    box.innerHTML = `<div class="sim-detail lift" style="--accent:${esc(s.color)}"><div class="sim-year">${esc(s.place)} · ${esc(s.era)} · ПРИНЯТИЕ РЕШЕНИЙ</div><h4>${esc(s.place)}</h4><p class="sim-situation">${esc(s.situation)}</p><div class="choice-list">${s.choices.map(c => `<button class="choice-btn lift" data-choice="${esc(c.id)}" data-simid="${esc(s.id)}">${esc(c.label)}</button>`).join('')}</div><div id="simResult"></div></div>`;
+  } else if (fmt === 'timemachine') {
+    const s = SIM_DATA.timemachine.find(x => x.id === id);
+    box.innerHTML = `<div class="sim-detail lift" style="--accent:${esc(s.color)}"><div class="sim-year">${esc(s.place)} · МАШИНА ВРЕМЕНИ</div><h4>${esc(s.place)} сквозь эпохи</h4><p class="muted">Двигайте ползунок, чтобы сравнить эпохи:</p><input type="range" min="0" max="${s.eras.length - 1}" value="0" class="tm-slider" data-eras='${esc(JSON.stringify(s.eras))}'><div class="tm-display" id="tmDisplay"></div></div>`;
+    setTimeout(updateTimeMachine, 50);
+  } else if (fmt === 'craft') {
+    const s = SIM_DATA.craft.find(x => x.id === id);
+    box.innerHTML = `<div class="sim-detail lift" style="--accent:${esc(s.color)}"><div class="sim-year">РЕКОНСТРУКЦИЯ РЕМЕСЛА</div><h4>${esc(s.title)}</h4><p class="muted">Нажимайте на шаги по порядку, чтобы «потрогать» историю:</p><div class="craft-steps">${s.steps.map((st, i) => `<button class="craft-step lift" data-step="${i}">${i + 1}. ${esc(st)}</button>`).join('')}</div><div id="craftResult"></div><div class="craft-fact">📜 ${esc(s.fact)}</div></div>`;
+  } else if (fmt === 'tactical') {
+    const s = SIM_DATA.tactical.find(x => x.id === id);
+    box.innerHTML = `<div class="sim-detail lift" style="--accent:${esc(s.color)}"><div class="sim-year">ТАКТИЧЕСКАЯ КАРТА</div><h4>${esc(s.title)}</h4><p class="muted">Нажимайте на точки на карте, чтобы изучить маневры:</p><div class="tactical-map">${s.points.map((p, i) => `<button class="map-point lift" data-point="${i}" style="left:${20 + i * 30}%">${i + 1}</button>`).join('')}</div><div id="tacticalResult"></div></div>`;
+  }
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function updateTimeMachine() {
+  const slider = $('.tm-slider');
+  if (!slider) return;
+  const eras = JSON.parse(slider.dataset.eras);
+  const idx = parseInt(slider.value);
+  $('#tmDisplay').innerHTML = `<div class="tm-era">${esc(eras[idx].year)}</div><p class="tm-text">${esc(eras[idx].text)}</p>`;
+}
+
+async function runChoice(choiceId, simId) {
+  const s = SIM_DATA.decision.find(x => x.id === (simId || state.currentSim));
+  const choice = s.choices.find(c => c.id === choiceId);
+  const box = $('#simResult');
+  box.innerHTML = '<div class="result-box"><span class="typing"><i></i><i></i><i></i></span></div>';
+  try {
+    const evidence = retrieve(choice.query || s.query, state.sources.map(x => x.id), 3);
+    const actual = retrieve(s.query, state.sources.map(x => x.id), 2);
+    const quoteHtml = q => `<div class="quote"><b>${esc(q.title)} · ${esc(q.section || 'раздел')}${q.has_link ? ` <a href="${esc(q.url)}" target="_blank" rel="noopener">↗</a>` : ''}</b>${esc(q.text)}</div>`;
+    const quotes = evidence.map(d => quoteHtml({ ...evidencePayload([d])[0], text: quoteFor(d, choice.query || s.query, 2, 520) })).join('');
+    const actualQ = actual.map(d => quoteHtml({ ...evidencePayload([d])[0], text: quoteFor(d, s.query, 2, 520) })).join('');
+    if (!quotes && !actualQ) { box.innerHTML = '<div class="result-box"><div class="result-head no_evidence">Выбранные источники не содержат сведений об этом событии.</div></div>'; return; }
+    const verdict = choice.historical ? 'match' : 'alternative';
+    const headline = verdict === 'match' ? 'Ваш выбор совпадает с ходом событий, зафиксированным в источниках.' : 'Это гипотетическая развилка: источники описывают другой исход событий.';
+    box.innerHTML = `<div class="result-box"><div class="result-head ${verdict}">${headline}</div><p class="muted">Вы выбрали: <b>${esc(choice.label)}</b>.</p>${quotes ? `<div class="quote-list"><div class="muted" style="font-size:11px">По вашему выбору:</div>${quotes}</div>` : ''}${actualQ ? `<div class="quote-list"><div class="muted" style="font-size:11px">Что зафиксировано в источниках:</div>${actualQ}</div>` : ''}</div>`;
+  } catch (err) { box.innerHTML = `<div class="result-box"><div class="result-head no_evidence">Ошибка: ${esc(err.message)}</div></div>`; }
+}
+
+function craftStep(step) {
+  const btn = document.querySelector(`[data-step="${step}"]`);
+  if (btn) btn.classList.add('done');
+  const s = SIM_DATA.craft.find(x => x.id === state.currentSim);
+  const done = document.querySelectorAll('.craft-step.done').length;
+  if (done >= s.steps.length) {
+    $('#craftResult').innerHTML = '<div class="result-box"><div class="result-head match">Реконструкция завершена! Вы прошли все шаги.</div></div>';
+  }
+}
+
+function tacticalPoint(idx) {
+  const s = SIM_DATA.tactical.find(x => x.id === state.currentSim);
+  const p = s.points[idx];
+  document.querySelectorAll('.map-point').forEach(el => el.classList.remove('active'));
+  document.querySelector(`[data-point="${idx}"]`).classList.add('active');
+  $('#tacticalResult').innerHTML = `<div class="result-box"><div class="result-head">${esc(p.name)}</div><p class="muted">${esc(p.text)}</p></div>`;
+}
+function renderSourceFilters() {}
+function renderSources() {
+  const query = state.sourceQuery.trim().toLowerCase();
+  const sources = state.sources.filter(s => {
+    const typeOk = state.sourceFilter === 'all' || s.type === state.sourceFilter;
+    const text = `${s.title} ${s.author} ${s.description} ${s.period}`.toLowerCase();
+    return typeOk && (!query || text.includes(query));
+  });
+  $('#sourceGrid').innerHTML = sources.length ? sources.map(s => `
+    <div class="source-card lift">
+      <div class="source-card-top"><h4>${esc(s.title)}</h4><span class="type-tag ${esc(s.type)}">${esc(s.type === 'article' ? 'статья' : s.type)}</span></div>
+      <p>${esc(s.description)}</p>
+      <div class="source-meta"><span>${esc(s.period)}</span><span>${(s.chunks || []).length} фрагментов</span></div>
+      ${String(s.url || '').startsWith('http') ? `<span class="source-url">${esc(s.url)}</span>` : ''}
+      <div class="source-actions"><button class="small-btn lift" data-read="${esc(s.id)}">📖 Читать</button>${String(s.url || '').startsWith('http') ? `<a class="small-btn lift" href="${esc(s.url)}" target="_blank" rel="noopener">Ссылка ↗</a>` : ''}<button class="small-btn ${state.enabled.has(s.id) ? '' : 'off'}" data-toggle="${esc(s.id)}">${state.enabled.has(s.id) ? 'Включён' : 'Отключён'}</button></div>
+      <div class="switch-line"><button class="switch ${state.enabled.has(s.id) ? 'on' : ''}" data-toggle="${esc(s.id)}" title="Использовать в ответах"></button>использовать в ответах</div>
+    </div>`).join('') : '<div class="empty-state"><span>🔍</span><p>Ничего не найдено. Измените запрос или фильтр.</p></div>';
+}
+function toggleSource(id) {
+  if (state.enabled.has(id)) state.enabled.delete(id);
+  else state.enabled.add(id);
+  localStorage.setItem('hv_enabled', JSON.stringify([...state.enabled]));
+  renderSources(); renderAnalysisControls(); applySourceCounts();
+  toast(`Источник «${state.sources.find(s => s.id === id)?.title}» ${state.enabled.has(id) ? 'подключён' : 'отключён'}`);
+}
+function highlight(text, terms) {
+  let out = esc(text);
+  (terms || []).filter(t => t.length > 3).slice(0, 8).forEach(term => {
+    const re = new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    out = out.replace(re, '<mark>$1</mark>');
+  });
+  return out;
+}
+async function openSource(id, highlightText = '') {
+  const source = state.sources.find(s => s.id === id);
+  if (!source) return;
+  const terms = highlightText.split(/\s+/).filter(w => w.length > 4).slice(0, 6);
+  $('#modalTitle').textContent = source.title;
+  $('#modalMeta').textContent = `${source.type === 'article' ? 'Статья' : 'Учебник'} · ${source.author} · ${source.period} · ${(source.chunks || []).length} фрагментов`;
+  const body = [`<div class="doc-note">${esc(source.description)}${source.url && source.url.startsWith('http') ? ` <a href="${esc(source.url)}" target="_blank" rel="noopener">Оригинал →</a>` : ''}</div>`];
+  source.chunks.forEach((chunk, i) => {
+    body.push(`<div class="doc-section"><h5>Фрагмент ${i + 1} · ${esc(chunk.section || 'без заголовка')}</h5><div class="doc-text">${highlight(chunk.text, terms)}</div></div>`);
+  });
+  $('#modalBody').innerHTML = body.join('');
+  $('#sourceModal').classList.add('open');
+}
+function closeModal() { $('#sourceModal').classList.remove('open'); }
+function renderAnalysisControls() {
+  $('#analysisSources').innerHTML = state.sources.map(s => `<button class="chip ${state.enabled.has(s.id) ? 'active' : ''}" data-analysis-source="${esc(s.id)}">${esc(s.title)}</button>`).join('');
+}
+async function runAnalysis() {
+  const box = $('#analysisResult');
+  box.innerHTML = '<div class="empty-state"><span class="typing"><i></i><i></i><i></i></span><p>Анализируем тексты…</p></div>';
+  try {
+    const allowed = [...state.enabled];
+    const sources = state.sources.filter(s => !allowed.length || allowed.includes(s.id));
+    const topics = [
+      ['Великое княжество Литовское', ['великий','княжество','литовский','витовт','вкл']],
+      ['Полоцкое княжество', ['полоцк','полоцкое','полоцк','княжество']],
+      ['Православие и унии', ['православ','уни','церков','католик','уния']],
+      ['Книгопечатание и культура', ['книг','печат','скорин','язык','школ','культур']],
+      ['Война 1941—1944 гг.', ['войн','партизан','немец','совет','освобожд','1944']],
+      ['Независимость 1991 г.', ['независим','республик','суверен','1991']]
+    ];
+    const cards = sources.map(source => {
+      const chunks = source.chunks || [];
+      const allText = chunks.map(c => c.text).join(' ');
+      const terms = contentTerms(allText).filter(t => !STOPWORDS.has(t) && !/\d/.test(t) && t.length > 3);
+      const freq = {};
+      for (const t of terms) freq[t] = (freq[t] || 0) + 1;
+      const topWords = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      const years = [...new Set(allText.match(/\b(1[0-9]{3}|20[0-9]{2})\b/g) || [])].sort();
+      const coveredTopics = topics.filter(([label, keys]) => keys.some(k => terms.includes(k))).map(([label]) => label);
+      const sections = chunks.map((c, i) => `<div class="src-section"><div class="src-section-h">Фрагмент ${i + 1} · ${esc(c.section || 'без заголовка')}</div><div class="src-section-t">${esc(c.text)}</div></div>`).join('');
+      return `<div class="panel-card lift src-analysis-card">
+        <div class="src-card-head"><h3>${esc(source.title)}</h3><span class="type-tag ${esc(source.type)}">${esc(source.type === 'article' ? 'статья' : source.type)}</span></div>
+        <p class="muted src-desc">${esc(source.description)}</p>
+        <div class="src-facts">
+          <div class="src-fact"><b>Автор:</b> ${esc(source.author || '—')}</div>
+          <div class="src-fact"><b>Период:</b> ${esc(source.period || '—')}</div>
+          <div class="src-fact"><b>Фрагментов:</b> ${chunks.length}</div>
+          <div class="src-fact"><b>Слов:</b> ${terms.length}</div>
+          <div class="src-fact"><b>Годы:</b> ${years.length ? esc(years.join(', ')) : '—'}</div>
+        </div>
+        <div class="src-block"><h5>Темы, которые освещает текст:</h5><div class="word-cloud">${coveredTopics.length ? coveredTopics.map(t => `<span>${esc(t)}</span>`).join('') : '<span>—</span>'}</div></div>
+        <div class="src-block"><h5>Ключевые слова:</h5><div class="word-cloud">${topWords.map(([t, c]) => `<span>${esc(t)} · ${c}</span>`).join('')}</div></div>
+        <div class="src-block"><h5>Подробное содержание (можно изучить):</h5>${sections}</div>
+      </div>`;
+    }).join('');
+    box.innerHTML = `<div class="panel-card lift"><h3>📖 Подробный разбор каждого источника</h3><p class="muted">Ниже — полный разбор каждого текста: кто автор, какого периода, какие темы освещает, ключевые слова и всё содержание по фрагментам. Это конспект, построенный только по самим текстам.</p></div>${cards}`;
+  } catch (err) { box.innerHTML = `<div class="empty-state"><span>⚠️</span><p>${esc(err.message)}</p></div>`; }
+}
+async function renderTimeline() {
+  const list = $('#timelineList');
+  try {
+    const enabled = [...state.enabled];
+    list.innerHTML = state.timeline.map(ev => {
+      const scope = ev.source_ids.filter(id => !enabled.length || enabled.includes(id));
+      const evidence = retrieve(ev.query, scope, 3);
+      const refs = evidencePayload(evidence);
+      // Короткое описание — первые 2 предложения
+      let short = 'Источник отключён или фрагмент не найден.';
+      if (evidence.length) {
+        const sents = evidence[0].text.split(/(?<=[.!?])\s+/);
+        short = sents.slice(0, 2).join(' ');
+        if (short.length > 220) short = short.slice(0, 220).rsplit(' ', 1)[0] + '…';
+      }
+      // Полный текст для раскрытия — все найденные фрагменты
+      const full = evidence.map(d => `<div class="tl-full-block"><div class="tl-full-src">${esc(d.title)} · ${esc(d.section || 'раздел')}</div><div class="tl-full-text">${esc(d.text)}</div></div>`).join('');
+      return `<div class="tl-item lift"><div class="tl-card" data-tl-toggle>
+        <span class="tl-date">${esc(ev.date)}</span>
+        <h4>${esc(ev.title)}</h4>
+        <div class="tl-text">${esc(short)}</div>
+        <div class="tl-source"><small>Источник: ${evidence.length ? esc(evidence[0].title) : '—'}</small></div>
+        <div class="tl-tags">${scope.map(id => { const s = state.sources.find(x => x.id === id); return s ? `<span class="tl-tag">${esc(s.title)}</span>` : ''; }).join('')}</div>
+        ${evidence.length ? `<button class="tl-expand">Читать подробнее ▾</button><div class="tl-full">${full}</div>` : ''}
+        <div class="tl-links">${refs.filter(r => r.has_link).map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a>`).join('')}</div>
+      </div></div>`;
+    }).join('');
+  } catch (err) { list.innerHTML = `<div class="empty-state"><p>${esc(err.message)}</p></div>`; }
+}
+function setTheme(name, silent = false) {
+  const THEMES = ['dark','light','sepia','midnight','emerald','slate','amber','ink'];
+  const LIGHT = new Set(['light','sepia']);
+  if (!THEMES.includes(name)) return;
+  state.theme = name;
+  document.documentElement.dataset.theme = name;
+  document.documentElement.dataset.mode = LIGHT.has(name) ? 'light' : 'dark';
+  if (!silent) {
+    const label = { dark:'Тёмная', light:'Светлая', sepia:'Сепия', midnight:'Полночь', emerald:'Изумруд', slate:'Сланец', amber:'Янтарь', ink:'Чернила' }[name];
+    toast('Оформление: ' + label);
+  }
+  $$('#themePop [data-theme-value]').forEach(btn => btn.classList.toggle('active', btn.dataset.themeValue === name));
+  $('.theme-wrap').classList.remove('open');
+  localStorage.setItem('hv_theme', name);
+}
+function setupReveal() {
+  const items = $$('.feature-card, .stat, .step, .source-card, .sim-card, .tl-item, .panel-card, .about-card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); } });
+  }, { threshold: 0.06 });
+  items.forEach(el => { if (!el.classList.contains('reveal')) el.classList.add('reveal'); observer.observe(el); });
+}
+function bindEvents() {
+  $('#nav').addEventListener('click', e => { const btn = e.target.closest('.nav-item'); if (btn) setView(btn.dataset.view); });
+  $('#mobileMenu').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
+  document.addEventListener('click', e => {
+    const themeOpt = e.target.closest('[data-theme-value]');
+    if (themeOpt) { setTheme(themeOpt.dataset.themeValue); return; }
+    if (!e.target.closest('.theme-wrap')) $('.theme-wrap').classList.remove('open');
+    const go = e.target.closest('[data-go]');
+    if (go) { setView(go.dataset.go); return; }
+    const char = e.target.closest('[data-char]');
+    if (char) { selectCharacter(char.dataset.char); return; }
+    const question = e.target.closest('[data-question]');
+    if (question) { askQuestion(question.dataset.question); return; }
+    const sim = e.target.closest('[data-simfmt]');
+    if (sim) { openSimulation(sim.dataset.simfmt, sim.dataset.simid); return; }
+    const choice = e.target.closest('[data-choice]');
+    if (choice) { runChoice(choice.dataset.choice, choice.dataset.simid); return; }
+    const cstep = e.target.closest('[data-step]');
+    if (cstep) { craftStep(parseInt(cstep.dataset.step)); return; }
+    const point = e.target.closest('[data-point]');
+    if (point) { tacticalPoint(parseInt(point.dataset.point)); return; }
+    const toggle = e.target.closest('[data-toggle]');
+    if (toggle) { toggleSource(toggle.dataset.toggle); return; }
+    const read = e.target.closest('[data-read]');
+    if (read) { openSource(read.dataset.read); return; }
+    const openSourceBtn = e.target.closest('[data-open-source]');
+    if (openSourceBtn) { openSource(openSourceBtn.dataset.openSource); return; }
+    const aSource = e.target.closest('[data-analysis-source]');
+    if (aSource) { toggleSource(aSource.dataset.analysisSource); return; }
+    if (e.target.closest('[data-close-modal]')) { closeModal(); return; }
+    const tlToggle = e.target.closest('[data-tl-toggle]');
+    if (tlToggle) { tlToggle.classList.toggle('expanded'); return; }
+    const chip = e.target.closest('#sourceFilters .chip');
+    if (chip) { $$('#sourceFilters .chip').forEach(c => c.classList.toggle('active', c === chip)); state.sourceFilter = chip.dataset.type; renderSources(); }
+  });
+  $('#chatForm').addEventListener('submit', e => { e.preventDefault(); askQuestion($('#chatInput').value); });
+  $('#sourceSearch').addEventListener('input', e => { state.sourceQuery = e.target.value; renderSources(); });
+  document.addEventListener('input', e => { if (e.target.classList.contains('tm-slider')) updateTimeMachine(); });
+  $('#runAnalysis').addEventListener('click', runAnalysis);
+  $('#themeToggle').addEventListener('click', e => { e.stopPropagation(); $('.theme-wrap').classList.toggle('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+}
+document.addEventListener('DOMContentLoaded', () => { loadCorpus(); bindEvents(); setTheme(state.theme, true); });
+</script>
+</body>
+</html>
